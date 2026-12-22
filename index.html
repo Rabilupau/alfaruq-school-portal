@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AL-FARUQ INTEGRATED SCHOOL GOMBE - Portal Login</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f1f5f9;
+  margin: 0;
+  padding: 15px;
+}
+
+.page-wrap {
+  max-width: 540px;
+  margin: 20px auto;
+}
+
+.school-header {
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+  margin-bottom: 18px;
+  border-top: 5px solid #1e3a8a;
+}
+
+.school-banner {
+  max-height: 150px;
+  max-width: 100%;
+  width: 100%;
+  object-fit: contain;
+  margin-bottom: 10px;
+  border-radius: 6px;
+}
+
+.school-name {
+  margin: 0;
+  color: #1e3a8a;
+  font-size: 20px;
+  font-weight: bold;
+}
+
+.school-sub {
+  margin: 4px 0;
+  color: #0f172a;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.school-meta {
+  margin: 4px 0;
+  font-size: 13px;
+  color: #475569;
+}
+
+.portal-links {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.role-link-btn {
+  flex: 1;
+  text-align: center;
+  padding: 12px 5px;
+  border-radius: 8px;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+  border: 2px solid #1e3a8a;
+  background: #ffffff;
+  color: #1e3a8a;
+}
+
+.role-link-btn.active {
+  background: #1e3a8a;
+  color: #ffffff;
+}
+
+.parent-link {
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #d6a928;
+  color: #071b49;
+  border: 2px solid #d6a928;
+}
+
+.box {
+  background: #ffffff;
+  padding: 25px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+h2 {
+  text-align: center;
+  color: #1e3a8a;
+  margin-top: 0;
+  font-size: 19px;
+}
+
+label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  box-sizing: border-box;
+  font-size: 15px;
+}
+
+button[type="submit"] {
+  width: 100%;
+  padding: 11px;
+  margin-top: 18px;
+  background: #1e3a8a;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#msg {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 14px;
+  color: #dc2626;
+  font-weight: bold;
+}
+
+@media(max-width:390px) {
+  .role-link-btn {
+    font-size: 11px;
+    padding: 10px 3px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page-wrap">
+
+  <div class="school-header">
+
+    <img
+      src="./images/banner.png"
+      alt="AL-FARUQ INTEGRATED SCHOOL Banner"
+      class="school-banner"
+      onerror="this.style.display='none'"
+    >
+
+    <h1 class="school-name" id="homeSchoolName">
+      AL-FARUQ INTEGRATED SCHOOL GOMBE
+    </h1>
+
+    <p class="school-sub">
+      NURSERY &amp; PRIMARY SCHOOL
+    </p>
+
+    <p class="school-meta" id="homeSchoolAddress">
+      Malam Innah, Second Bridge on the Way to the Emir's Palace, Gombe, Gombe State.
+    </p>
+
+    <p class="school-meta" id="homeSchoolContact">
+      Tel: 08066639480 | 08026203098
+    </p>
+
+    <p class="school-meta">
+      <strong id="homeTermSession">
+        Knowledge, Discipline &amp; Empowerment
+      </strong>
+    </p>
+
+  </div>
+
+  <!-- Portal Links -->
+
+  <div class="portal-links">
+
+    <button
+      type="button"
+      class="role-link-btn active"
+      id="adminPortalLink"
+    >
+      Admin Login
+    </button>
+
+    <button
+      type="button"
+      class="role-link-btn"
+      id="teacherPortalLink"
+    >
+      Teacher Login
+    </button>
+
+    <a
+      href="parent-result.html"
+      class="role-link-btn parent-link"
+    >
+      Parents – Check Result
+    </a>
+
+  </div>
+
+  <!-- Login Form -->
+
+  <div class="box">
+
+    <h2 id="loginHeading">
+      Admin Portal Login
+    </h2>
+
+    <form id="loginForm">
+
+      <label for="username">Username</label>
+
+      <input
+        type="text"
+        id="username"
+        placeholder="Enter username"
+        required
+      >
+
+      <label for="password">Password</label>
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Enter password"
+        required
+      >
+
+      <button type="submit" id="loginSubmitBtn">
+        Login as Admin
+      </button>
+
+      <p id="msg"></p>
+
+    </form>
+
+  </div>
+
+</div>
+
+<script type="module">
+
+import { db } from "./firebase-config.js";
+
+import {
+  collection,
+  query,
+  where,
+  getDocs,
+  addDoc
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+let selectedPortalRole = "admin";
+
+const adminLinkBtn =
+  document.getElementById("adminPortalLink");
+
+const teacherLinkBtn =
+  document.getElementById("teacherPortalLink");
+
+const loginHeading =
+  document.getElementById("loginHeading");
+
+const loginSubmitBtn =
+  document.getElementById("loginSubmitBtn");
+
+const usernameInput =
+  document.getElementById("username");
+
+function setPortalRole(role) {
+
+  selectedPortalRole = role;
+
+  document.getElementById("msg").textContent = "";
+
+  if (role === "admin") {
+
+    adminLinkBtn.classList.add("active");
+    teacherLinkBtn.classList.remove("active");
+
+    loginHeading.textContent = "Admin Portal Login";
+
+    loginSubmitBtn.textContent = "Login as Admin";
+
+    usernameInput.placeholder = "e.g. admin";
+
+  } else {
+
+    teacherLinkBtn.classList.add("active");
+    adminLinkBtn.classList.remove("active");
+
+    loginHeading.textContent = "Teacher Portal Login";
+
+    loginSubmitBtn.textContent = "Login as Teacher";
+
+    usernameInput.placeholder = "Enter teacher username";
+
+  }
+}
+
+adminLinkBtn.addEventListener(
+  "click",
+  () => setPortalRole("admin")
+);
+
+teacherLinkBtn.addEventListener(
+  "click",
+  () => setPortalRole("teacher")
+);
+
+// Create Default Admin if no Admin exists
+
+async function createDefaultAdmin() {
+
+  const q = query(
+    collection(db, "users"),
+    where("role", "==", "admin")
+  );
+
+  const snap = await getDocs(q);
+
+  if (snap.empty) {
+
+    await addDoc(collection(db, "users"), {
+      name: "Admin",
+      username: "admin",
+      password: "1234",
+      role: "admin"
+    });
+
+  }
+}
+
+createDefaultAdmin().catch(error => {
+  console.error("Default admin setup error:", error);
+});
+
+// Login Process
+
+document
+  .getElementById("loginForm")
+  .addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const username = usernameInput.value.trim();
+
+    const password =
+      document.getElementById("password").value.trim();
+
+    const msg = document.getElementById("msg");
+
+    msg.style.color = "#1e3a8a";
+    msg.textContent = "Checking...";
+
+    try {
+
+      const q = query(
+        collection(db, "users"),
+        where("username", "==", username),
+        where("password", "==", password)
+      );
+
+      const snap = await getDocs(q);
+
+      if (snap.empty) {
+
+        msg.style.color = "#dc2626";
+        msg.textContent = "Invalid username or password.";
+
+        return;
+      }
+
+      const docSnap = snap.docs[0];
+
+      const user = {
+        id: docSnap.id,
+        ...docSnap.data()
+      };
+
+      if (user.role !== selectedPortalRole) {
+
+        msg.style.color = "#dc2626";
+
+        msg.textContent =
+          `This account is not registered under ${selectedPortalRole.toUpperCase()} login.`;
+
+        return;
+      }
+
+      sessionStorage.setItem(
+        "currentUser",
+        JSON.stringify(user)
+      );
+
+      msg.style.color = "#15803d";
+      msg.textContent = "Login successful!";
+
+      if (user.role === "admin") {
+
+        window.location.href = "admin.html";
+
+      } else {
+
+        window.location.href = "teacher.html";
+
+      }
+
+    } catch (error) {
+
+      console.error("FIREBASE LOGIN ERROR:", error);
+
+      msg.style.color = "#dc2626";
+
+      msg.textContent =
+        "Error Code: " + (error.code || "Unknown") +
+        " | " + error.message;
+
+    }
+
+  });
+
+</script>
+
+</body>
+</html>

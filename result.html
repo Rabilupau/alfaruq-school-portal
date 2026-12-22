@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AL-FARUQ INTEGRATED SCHOOL GOMBE - Results Review & Report Sheet</title>
+<style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:15px;color:#0f172a}
+.page-wrap{max-width:1100px;margin:15px auto}
+.controls-card,.review-card{background:#fff;padding:18px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.08);margin-bottom:18px}
+.controls-top,.section-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+h2,h3{margin:0;color:#1e3a8a}
+label{display:block;margin-top:10px;font-weight:bold;font-size:14px}
+select,input[type=text],textarea{width:100%;padding:10px;margin-top:5px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;background:#fff}
+textarea{min-height:85px;resize:vertical}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.btn-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+button{padding:10px 15px;border:0;border-radius:6px;font-size:14px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn-blue{background:#1e3a8a;color:#fff}.btn-green{background:#15803d;color:#fff}
+.btn-red{background:#b91c1c;color:#fff}.btn-gold{background:#b45309;color:#fff}
+.btn-grey{background:#475569;color:#fff}
+.status{display:inline-block;padding:5px 9px;border-radius:20px;font-size:12px;font-weight:bold;background:#e2e8f0;color:#334155}
+.status.pending_admin_review{background:#fef3c7;color:#92400e}
+.status.approved{background:#dbeafe;color:#1e40af}
+.status.published{background:#dcfce7;color:#166534}
+.status.returned_to_form_master{background:#fee2e2;color:#991b1b}
+.result-list{display:grid;gap:10px}
+.result-item{border:1px solid #cbd5e1;border-radius:8px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.result-item p{margin:5px 0;font-size:13px}
+.muted{color:#64748b;font-size:13px}
+.message{padding:10px;border-radius:6px;background:#eff6ff;color:#1e40af;margin-top:10px;font-size:13px}
+.report-sheet{background:#fff;padding:24px;border:3px solid #1e3a8a;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.08);margin-top:18px}
+.school-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:3px double #1e3a8a;padding-bottom:14px;margin-bottom:14px}
+.banner-logo-box{width:85px;flex-shrink:0;text-align:center}
+.sheet-logo{max-height:80px;max-width:80px;object-fit:contain}
+.banner-text-box{flex:1;text-align:center}
+.sheet-school-name{margin:0;color:#1e3a8a;font-size:20px;font-weight:bold;letter-spacing:.4px}
+.sheet-section-title{margin:3px 0;font-size:13px;font-weight:bold}
+.sheet-address,.sheet-contact{margin:3px 0;font-size:12px;color:#334155}
+.sheet-contact{font-weight:bold;color:#1e3a8a}
+.report-badge{text-align:center;background:#1e3a8a;color:#fff;font-size:13px;font-weight:bold;padding:8px 10px;border-radius:4px;margin-bottom:14px}
+.student-bio-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 16px;background:#f8fafc;border:1px solid #cbd5e1;padding:12px;border-radius:6px;margin-bottom:16px;font-size:13px}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:560px}
+th,td{border:1px solid #475569;padding:7px 9px;text-align:left;font-size:13px}
+th{background:#e0e7ff;color:#0f172a}
+.summary-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px;background:#f8fafc;border:1px solid #cbd5e1;padding:10px 12px;border-radius:6px;font-size:13px;font-weight:bold}
+.remarks-box{margin-top:14px;border:1px solid #cbd5e1;border-radius:6px;padding:12px;font-size:13px}
+.remarks-box p{margin:6px 0}
+.signatures-grid{display:flex;justify-content:space-between;gap:24px;margin-top:34px;padding-top:10px;font-size:13px;font-weight:bold}
+.sig-line{flex:1;border-top:1px solid #0f172a;padding-top:6px;text-align:center}
+.hidden{display:none!important}
+@media(max-width:650px){.filters{grid-template-columns:1fr}.student-bio-grid{grid-template-columns:1fr}.summary-strip{grid-template-columns:repeat(2,1fr)}.school-banner{gap:5px}.banner-logo-box{width:55px}.sheet-logo{max-width:50px;max-height:55px}.sheet-school-name{font-size:15px}.report-sheet{padding:12px}}
+@media print{
+ body{background:#fff;padding:0}.page-wrap{max-width:100%;margin:0}
+ .controls-card,.review-card,.no-print{display:none!important}
+ .report-sheet{box-shadow:none;border:2px solid #000;border-radius:0;padding:14px;margin:0}
+ .table-wrap{overflow:visible}table{min-width:100%}
+}
+</style>
+</head>
+<body>
+<div class="page-wrap">
+  <section class="controls-card">
+    <div class="controls-top">
+      <div><h2>Admin Results Review & Report Sheet</h2><div class="muted">Review generated class results, approve, return, publish and print individual student reports.</div></div>
+      <button class="btn-grey" type="button" onclick="location.href='admin.html'">Back to Admin</button>
+    </div>
+    <div class="filters">
+      <div><label for="sessionFilter">Academic Session</label>
+        <select id="sessionFilter"><option value="">All Sessions</option><option>2026/2027</option><option>2027/2028</option><option>2028/2029</option></select>
+      </div>
+      <div><label for="termFilter">Term</label>
+        <select id="termFilter"><option value="">All Terms</option><option>First Term</option><option>Second Term</option><option>Third Term</option></select>
+      </div>
+      <div><label for="statusFilter">Result Status</label>
+        <select id="statusFilter"><option value="">All Statuses</option><option value="pending_admin_review">Pending Admin Review</option><option value="approved">Approved</option><option value="returned_to_form_master">Returned to Form Master</option><option value="published">Published</option></select>
+      </div>
+    </div>
+    <div class="btn-row"><button class="btn-blue" id="refreshBtn" type="button">Refresh Results</button></div>
+    <div id="pageMessage" class="message">Loading generated results...</div>
+  </section>
+
+  <section class="review-card">
+    <div class="section-head"><h3>Generated Class Results</h3><span class="muted" id="resultCount">0 results</span></div>
+    <div id="resultsList" class="result-list"><p class="muted">Loading...</p></div>
+  </section>
+
+  <section class="controls-card hidden" id="selectedResultPanel">
+    <div class="section-head"><h3 id="selectedResultTitle">Selected Class Result</h3><span id="selectedStatus" class="status">-</span></div>
+    <p class="muted" id="selectedResultInfo"></p>
+    <div class="btn-row">
+      <button class="btn-green" id="approveBtn" type="button">Approve Result</button>
+      <button class="btn-red" id="returnBtn" type="button">Return for Correction</button>
+      <button class="btn-gold" id="publishBtn" type="button">Publish Result</button>
+    </div>
+    <label for="adminFeedback">Admin Feedback (required when returning)</label>
+    <textarea id="adminFeedback" placeholder="Write the correction required from the Form Master..."></textarea>
+    <hr style="border:0;border-top:1px solid #e2e8f0;margin:18px 0">
+    <label for="studentSelect">Select Student to Preview Report Sheet</label>
+    <select id="studentSelect"><option value="">Select a result first</option></select>
+    <div class="btn-row">
+      <button class="btn-blue" id="printBtn" type="button" disabled>Print / Save Student PDF</button>
+      <button class="btn-green" id="printClassBtn" type="button" disabled>Print / Save ALL Class Reports</button>
+      <button class="btn-gold" id="printPositionBtn" type="button" disabled>Print Class Position Sheet</button>
+    </div>
+    <div class="muted">To save as PDF on your phone, choose “Save as PDF” in the print destination options.</div>
+  </section>
+
+  <section class="report-sheet" id="resultSheet">
+    <div class="school-banner">
+      <div class="banner-logo-box"><img src="./images/logo.png" alt="School Logo" class="sheet-logo" onerror="this.style.display='none'"></div>
+      <div class="banner-text-box">
+        <h1 class="sheet-school-name">AL-FARUQ INTEGRATED SCHOOL GOMBE</h1>
+        <div class="sheet-section-title">NURSERY &amp; PRIMARY SCHOOL</div>
+        <div class="sheet-address">Malam Innah, Second Bridge on the Way to the Emir's Palace, Gombe, Gombe State.</div>
+        <div class="sheet-contact">Tel: 08066639480 | 08026203098</div>
+      </div>
+      <div class="banner-logo-box"><img src="./images/logo.png" alt="School Logo" class="sheet-logo" onerror="this.style.display='none'"></div>
+    </div>
+    <div class="report-badge">TERMINAL STUDENT REPORT SHEET — <span id="sheetTermSession">Select a generated result</span></div>
+    <div class="student-bio-grid">
+      <div><strong>Student Name:</strong> <span id="sheetStudentName">-</span></div>
+      <div><strong>Admission No:</strong> <span id="sheetAdmissionNo">-</span></div>
+      <div><strong>Class:</strong> <span id="sheetClassName">-</span></div>
+    </div>
+    <div class="table-wrap">
+      <table><thead><tr><th>S/N</th><th>Subject</th><th>CA (30)</th><th>Exam (70)</th><th>Total (100)</th><th>Grade</th><th>Remark</th></tr></thead>
+      <tbody id="resultTableBody"><tr><td colspan="7">Select a generated result and student above to preview the report sheet.</td></tr></tbody></table>
+    </div>
+    <div class="summary-strip">
+      <div>Grand Total: <span id="grandTotal">0</span></div>
+      <div>Average: <span id="averageScore">0.0</span>%</div>
+      <div>Subjects: <span id="subjectCount">0</span></div>
+      <div>Class Position: <span id="classPosition">-</span></div>
+    </div>
+    <div class="remarks-box">
+      <p><strong>Head Teacher / Principal's Remark:</strong> <span id="sheetPrincipalRemark">-</span></p>
+      <p><strong>Grading Scale:</strong> A (70-100: Excellent) | B (60-69: Very Good) | C (50-59: Good) | D (45-49: Pass) | F (0-44: Fail)</p>
+    </div>
+    <div class="signatures-grid"><div class="sig-line">Class Teacher's Signature &amp; Date</div><div class="sig-line">Head Teacher / Principal's Signature &amp; Stamp</div></div>
+  </section>
+</div>
+
+<script type="module">
+import { db } from "./firebase-config.js";
+import { collection, getDocs, doc, updateDoc } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const userRaw = sessionStorage.getItem("currentUser");
+if (!userRaw) {
+  alert("Please login as Admin.");
+  window.location.href = "index.html";
+  throw new Error("Admin session missing");
+}
+let currentUser;
+try { currentUser = JSON.parse(userRaw); } catch(e) {
+  sessionStorage.removeItem("currentUser");
+  window.location.href = "index.html";
+  throw e;
+}
+if (currentUser.role !== "admin") {
+  alert("Access denied. Admin only.");
+  window.location.href = "index.html";
+  throw new Error("Admin access required");
+}
+
+const $ = id => document.getElementById(id);
+let allResults = [];
+let selectedResult = null;
+let selectedDocId = null;
+let selectedStudents = [];
+
+function showMessage(message, error=false) {
+  $("pageMessage").textContent = message;
+  $("pageMessage").style.background = error ? "#fee2e2" : "#eff6ff";
+  $("pageMessage").style.color = error ? "#991b1b" : "#1e40af";
+}
+function safeText(value, fallback="-") {
+  return value === undefined || value === null || value === "" ? fallback : String(value);
+}
+function resultSession(r) { return r.session || r.academicSession || r.sessionName || ""; }
+function resultTerm(r) { return r.term || r.termName || ""; }
+function statusLabel(s) {
+  return ({pending_admin_review:"Pending Admin Review",approved:"Approved",returned_to_form_master:"Returned to Form Master",published:"Published"})[s] || safeText(s,"Unknown");
+}
+function getStudentAverage(s) {
+  const v = Number(s.average);
+  if (Number.isFinite(v) && s.average !== undefined && s.average !== null) return v;
+  const subjects = Array.isArray(s.subjects) ? s.subjects : [];
+  if (!subjects.length) return 0;
+  return subjects.reduce((sum,x)=>sum+(Number(x.total)||0),0)/subjects.length;
+}
+function rankStudents(students) {
+  const sorted = [...students].sort((a,b)=>getStudentAverage(b)-getStudentAverage(a));
+  let lastAverage = null, lastRank = 0;
+  sorted.forEach((s,i)=>{
+    const avg = getStudentAverage(s);
+    if (lastAverage === null || Math.abs(avg-lastAverage) > 0.000001) lastRank = i+1;
+    s.__classPosition = lastRank;
+    lastAverage = avg;
+  });
+}
+async function loadResults() {
+  showMessage("Loading generated results...");
+  $("resultsList").innerHTML = '<p class="muted">Loading...</p>';
+  try {
+    const snap = await getDocs(collection(db,"generatedResults"));
+    allResults = snap.docs.map(d=>({id:d.id,...d.data()}));
+    renderResults();
+    showMessage(`Loaded ${allResults.length} generated result(s).`);
+  } catch(error) {
+    console.error(error);
+    showMessage("Could not load generated results. Check your internet connection and Firebase access rules.",true);
+    $("resultsList").innerHTML = '<p class="muted">Unable to load results.</p>';
+  }
+}
+function renderResults() {
+  const session = $("sessionFilter").value;
+  const term = $("termFilter").value;
+  const status = $("statusFilter").value;
+  const filtered = allResults.filter(r=>
+    (!session || resultSession(r)===session) &&
+    (!term || resultTerm(r)===term) &&
+    (!status || r.status===status)
+  );
+  $("resultCount").textContent = `${filtered.length} result(s)`;
+  if (!filtered.length) {
+    $("resultsList").innerHTML = '<p class="muted">No generated results match the selected filters.</p>';
+    return;
+  }
+  $("resultsList").innerHTML = "";
+  filtered.forEach(r=>{
+    const item = document.createElement("div");
+    item.className = "result-item";
+    const left = document.createElement("div");
+    const title = document.createElement("strong");
+    title.textContent = safeText(r.className,"Class") + " — " + safeText(resultTerm(r),"Term");
+    const detail = document.createElement("p");
+    detail.textContent = `${safeText(resultSession(r),"Session")} | ${Array.isArray(r.students)?r.students.length:0} students`;
+    const badge = document.createElement("span");
+    badge.className = `status ${r.status||""}`;
+    badge.textContent = statusLabel(r.status);
+    left.append(title,detail,badge);
+    const button = document.createElement("button");
+    button.className = "btn-blue";
+    button.type = "button";
+    button.textContent = "Review Result";
+    button.addEventListener("click",()=>selectResult(r));
+    item.append(left,button);
+    $("resultsList").appendChild(item);
+  });
+}
+function selectResult(r) {
+  selectedResult = r;
+  selectedDocId = r.id;
+  selectedStudents = Array.isArray(r.students) ? r.students.map(s=>({...s})) : [];
+  rankStudents(selectedStudents);
+  $("selectedResultPanel").classList.remove("hidden");
+  $("selectedResultTitle").textContent = `${safeText(r.className,"Class")} — ${safeText(resultTerm(r),"Term")}`;
+  $("selectedResultInfo").textContent = `Academic Session: ${safeText(resultSession(r))} | Students: ${selectedStudents.length}`;
+  $("selectedStatus").className = `status ${r.status||""}`;
+  $("selectedStatus").textContent = statusLabel(r.status);
+  $("adminFeedback").value = r.adminFeedback || "";
+  $("studentSelect").innerHTML = '<option value="">Select Student</option>';
+  selectedStudents.forEach((s,index)=>{
+    const opt=document.createElement("option");
+    opt.value=String(index);
+    opt.textContent=`${safeText(s.studentName||s.fullName,"Student")} (${safeText(s.admissionNo)})`;
+    $("studentSelect").appendChild(opt);
+  });
+  $("printBtn").disabled=true;
+  $("printClassBtn").disabled = selectedStudents.length === 0;
+  $("printPositionBtn").disabled = selectedStudents.length === 0;
+  resetReport();
+  updateActionButtons();
+  $("selectedResultPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function updateActionButtons() {
+  const status = selectedResult?.status;
+  $("approveBtn").disabled = !(status==="pending_admin_review" || status==="returned_to_form_master");
+  $("returnBtn").disabled = !(status==="pending_admin_review" || status==="approved");
+  $("publishBtn").disabled = status!=="approved";
+}
+function resetReport() {
+  ["sheetStudentName","sheetAdmissionNo","sheetClassName","sheetPrincipalRemark"].forEach(id=>$(id).textContent="-");
+  $("sheetTermSession").textContent="Select a student";
+  $("resultTableBody").innerHTML='<tr><td colspan="7">Select a student to preview the report sheet.</td></tr>';
+  $("grandTotal").textContent="0"; $("averageScore").textContent="0.0";
+  $("subjectCount").textContent="0"; $("classPosition").textContent="-";
+}
+function showStudent(index) {
+  const s=selectedStudents[index];
+  if(!s) {resetReport();$("printBtn").disabled=true;return;}
+  $("printBtn").disabled=false;
+  $("sheetStudentName").textContent=safeText(s.studentName||s.fullName);
+  $("sheetAdmissionNo").textContent=safeText(s.admissionNo);
+  $("sheetClassName").textContent=safeText(s.className||selectedResult.className);
+  $("sheetTermSession").textContent=`${safeText(resultTerm(selectedResult))} — ${safeText(resultSession(selectedResult))} Academic Session`;
+  $("sheetPrincipalRemark").textContent=safeText(s.headTeacherRemark||s.principalRemark||s.teacherRemark);
+  const subjects=Array.isArray(s.subjects)?s.subjects:[];
+  const tbody=$("resultTableBody"); tbody.innerHTML="";
+  let total=0;
+  if(!subjects.length) {
+    tbody.innerHTML='<tr><td colspan="7">No subject scores were included in this generated result.</td></tr>';
+  } else {
+    subjects.forEach((sub,i)=>{
+      const ca=Number(sub.ca ?? sub.CA ?? sub.continuousAssessment ?? 0);
+      const exam=Number(sub.exam ?? sub.Exam ?? sub.examScore ?? 0);
+      const subTotal=Number(sub.total ?? (ca+exam)) || 0;
+      total+=subTotal;
+      const tr=document.createElement("tr");
+      [i+1,safeText(sub.subject||sub.subjectName),ca,exam,subTotal,safeText(sub.grade),safeText(sub.remark)].forEach((v)=>{
+        const td=document.createElement("td"); td.textContent=String(v); tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+  }
+  const avg=s.average!==undefined && s.average!==null ? Number(s.average) : (subjects.length?total/subjects.length:0);
+  $("grandTotal").textContent=s.total!==undefined?s.total:total;
+  $("averageScore").textContent=Number.isFinite(avg)?avg.toFixed(1):"0.0";
+  $("subjectCount").textContent=s.numberOfSubjects ?? subjects.length;
+  $("classPosition").textContent=s.__classPosition ? `${s.__classPosition}${ordinal(s.__classPosition)}` : "-";
+}
+function ordinal(n){return n===1?"st":n===2?"nd":n===3?"rd":"th";}
+async function updateStatus(newStatus,extra={}) {
+  if(!selectedDocId || !selectedResult) return;
+  try {
+    const now=new Date().toISOString();
+    const update={status:newStatus,...extra};
+    if(newStatus==="approved"){update.reviewedBy=currentUser.name||currentUser.username||"Admin";update.reviewedAt=now;}
+    if(newStatus==="returned_to_form_master"){update.reviewedBy=currentUser.name||currentUser.username||"Admin";update.reviewedAt=now;update.returnedAt=now;}
+    if(newStatus==="published"){update.publishedBy=currentUser.name||currentUser.username||"Admin";update.publishedAt=now;}
+    await updateDoc(doc(db,"generatedResults",selectedDocId),update);
+    selectedResult={...selectedResult,...update};
+    const idx=allResults.findIndex(x=>x.id===selectedDocId);
+    if(idx>=0) allResults[idx]={...allResults[idx],...update};
+    $("selectedStatus").className=`status ${newStatus}`;
+    $("selectedStatus").textContent=statusLabel(newStatus);
+    updateActionButtons(); renderResults();
+    showMessage(`Result successfully updated: ${statusLabel(newStatus)}.`);
+  } catch(error) {
+    console.error(error);
+    showMessage("Could not update result. Check Firebase permissions and internet connection.",true);
+  }
+}
+$("approveBtn").addEventListener("click",()=>{
+  if(confirm("Approve this class result for publishing?")) updateStatus("approved");
+});
+$("returnBtn").addEventListener("click",()=>{
+  const feedback=$("adminFeedback").value.trim();
+  if(!feedback){alert("Please write Admin Feedback before returning this result.");$("adminFeedback").focus();return;}
+  if(confirm("Return this result to the Form Master for correction?")) updateStatus("returned_to_form_master",{adminFeedback:feedback});
+});
+$("publishBtn").addEventListener("click",()=>{
+  if(confirm("Publish this approved result?")) updateStatus("published");
+});
+$("studentSelect").addEventListener("change",()=>{
+  const value=$("studentSelect").value;
+  if(value===""){resetReport();$("printBtn").disabled=true;return;}
+  showStudent(Number(value));
+});
+$("printBtn").addEventListener("click",()=>{
+  if($("studentSelect").value===""){alert("Please select a student first.");return;}
+  window.print();
+});
+
+function escapeHtml(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  })[ch]);
+}
+function buildStudentReportHtml(s, index) {
+  const subjects = Array.isArray(s.subjects) ? s.subjects : [];
+  let total = 0;
+  const rows = subjects.map((sub, i) => {
+    const ca = Number(sub.ca ?? sub.CA ?? sub.continuousAssessment ?? 0);
+    const exam = Number(sub.exam ?? sub.Exam ?? sub.examScore ?? 0);
+    const subTotal = Number(sub.total ?? (ca + exam)) || 0;
+    total += subTotal;
+    return `<tr><td>${i+1}</td><td>${escapeHtml(sub.subject || sub.subjectName || "-")}</td><td>${ca}</td><td>${exam}</td><td><strong>${subTotal}</strong></td><td>${escapeHtml(sub.grade || "-")}</td><td>${escapeHtml(sub.remark || "-")}</td></tr>`;
+  }).join("");
+  const average = s.average !== undefined && s.average !== null
+    ? Number(s.average)
+    : (subjects.length ? total / subjects.length : 0);
+  const position = s.__classPosition ? `${s.__classPosition}${ordinal(s.__classPosition)}` : "-";
+  const termSession = `${safeText(resultTerm(selectedResult))} — ${safeText(resultSession(selectedResult))} Academic Session`;
+  return `<section class="report">
+    <header class="banner">
+      <div class="logo"><img src="./images/logo.png" onerror="this.style.display='none'"></div>
+      <div class="school"><h1>AL-FARUQ INTEGRATED SCHOOL GOMBE</h1><b>NURSERY &amp; PRIMARY SCHOOL</b>
+      <p>Malam Innah, Second Bridge on the Way to the Emir's Palace, Gombe, Gombe State.</p>
+      <strong>Tel: 08066639480 | 08026203098</strong></div>
+      <div class="logo"><img src="./images/logo.png" onerror="this.style.display='none'"></div>
+    </header>
+    <div class="badge">TERMINAL STUDENT REPORT SHEET — ${escapeHtml(termSession)}</div>
+    <div class="bio">
+      <div><b>Student Name:</b> ${escapeHtml(s.studentName || s.fullName || "-")}</div>
+      <div><b>Admission No:</b> ${escapeHtml(s.admissionNo || "-")}</div>
+      <div><b>Class:</b> ${escapeHtml(s.className || selectedResult.className || "-")}</div>
+    </div>
+    <table><thead><tr><th>S/N</th><th>Subject</th><th>CA (30)</th><th>Exam (70)</th><th>Total (100)</th><th>Grade</th><th>Remark</th></tr></thead>
+    <tbody>${rows || '<tr><td colspan="7">No subject scores were included in this generated result.</td></tr>'}</tbody></table>
+    <div class="summary">
+      <div>Grand Total: ${escapeHtml(s.total !== undefined ? s.total : total)}</div>
+      <div>Average: ${Number.isFinite(average) ? average.toFixed(1) : "0.0"}%</div>
+      <div>Subjects: ${escapeHtml(s.numberOfSubjects ?? subjects.length)}</div>
+      <div>Class Position: ${position}</div>
+    </div>
+    <div class="remarks">
+      <p><b>Head Teacher / Principal's Remark:</b> ${escapeHtml(s.headTeacherRemark || s.principalRemark || s.teacherRemark || "-")}</p>
+      <p><b>Grading Scale:</b> A (70-100: Excellent) | B (60-69: Very Good) | C (50-59: Good) | D (45-49: Pass) | F (0-44: Fail)</p>
+    </div>
+    <footer><div>Class Teacher's Signature &amp; Date</div><div>Head Teacher / Principal's Signature &amp; Stamp</div></footer>
+  </section>`;
+}
+$("printClassBtn").addEventListener("click",()=>{
+  if (!selectedResult || !selectedStudents.length) {
+    alert("Please select a generated class result first.");
+    return;
+  }
+  const printWindow = window.open("", "_blank");
+  if (!printWindow) {
+    alert("Please allow pop-ups for this site, then try again.");
+    return;
+  }
+  const reports = selectedStudents.map((student,index)=>buildStudentReportHtml(student,index)).join("");
+  printWindow.document.open();
+  printWindow.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${escapeHtml(selectedResult.className || "Class")} - All Student Reports</title>
+    <style>
+      *{box-sizing:border-box}body{font-family:Arial,sans-serif;color:#0f172a;margin:0;padding:12px}
+      .report{page-break-after:always;break-after:page;border:2px solid #000;padding:14px;margin:0 0 14px}
+      .report:last-child{page-break-after:auto;break-after:auto}
+      .banner{display:flex;align-items:center;justify-content:space-between;gap:8px;border-bottom:3px double #1e3a8a;padding-bottom:10px;margin-bottom:12px}
+      .logo{width:65px;flex-shrink:0}.logo img{max-width:60px;max-height:60px;object-fit:contain}
+      .school{flex:1;text-align:center}.school h1{font-size:18px;color:#1e3a8a;margin:0 0 3px}
+      .school b,.school strong{font-size:11px}.school p{font-size:10px;margin:3px}
+      .badge{text-align:center;background:#1e3a8a;color:#fff;padding:7px;font-size:11px;font-weight:bold;margin-bottom:12px}
+      .bio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:#f8fafc;border:1px solid #cbd5e1;padding:9px;margin-bottom:12px;font-size:11px}
+      table{width:100%;border-collapse:collapse}th,td{border:1px solid #475569;padding:6px;text-align:left;font-size:10px}
+      th{background:#e0e7ff}.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;border:1px solid #cbd5e1;background:#f8fafc;padding:9px;margin-top:12px;font-size:10px;font-weight:bold}
+      .remarks{border:1px solid #cbd5e1;padding:9px;margin-top:12px;font-size:10px}.remarks p{margin:5px 0}
+      footer{display:flex;gap:25px;margin-top:38px;font-size:10px;font-weight:bold}
+      footer div{flex:1;text-align:center;border-top:1px solid #111;padding-top:6px}
+      @page{size:A4 portrait;margin:10mm}
+      @media print{body{padding:0}.report{margin:0}}
+    </style></head><body>${reports}
+    <script>window.onload=function(){setTimeout(function(){window.print();},500);};<\/script>
+    </body></html>`);
+  printWindow.document.close();
+});
+
+// Print a single class list showing every student's name and position together.
+$("printPositionBtn").addEventListener("click",()=>{
+  if (!selectedResult || !selectedStudents.length) {
+    alert("Please select a generated class result first.");
+    return;
+  }
+
+  const ranked = [...selectedStudents].sort((a,b)=>{
+    const diff = getStudentAverage(b) - getStudentAverage(a);
+    if (diff !== 0) return diff;
+    return String(a.studentName || a.fullName || "").localeCompare(
+      String(b.studentName || b.fullName || "")
+    );
+  });
+
+  const rows = ranked.map((student,index)=>{
+    const average = getStudentAverage(student);
+    const total = student.total !== undefined
+      ? student.total
+      : (Array.isArray(student.subjects)
+          ? student.subjects.reduce((sum,sub)=>sum+(Number(sub.total)||0),0)
+          : 0);
+    const position = student.__classPosition
+      ? `${student.__classPosition}${ordinal(student.__classPosition)}`
+      : `${index+1}${ordinal(index+1)}`;
+
+    return `<tr>
+      <td>${index+1}</td>
+      <td>${escapeHtml(student.studentName || student.fullName || "-")}</td>
+      <td>${escapeHtml(student.admissionNo || "-")}</td>
+      <td>${escapeHtml(total)}</td>
+      <td>${Number.isFinite(average) ? average.toFixed(1) : "0.0"}%</td>
+      <td><strong>${position}</strong></td>
+    </tr>`;
+  }).join("");
+
+  const printWindow = window.open("", "_blank");
+  if (!printWindow) {
+    alert("Please allow pop-ups for this site, then try again.");
+    return;
+  }
+
+  printWindow.document.open();
+  printWindow.document.write(`<!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Class Position Sheet - ${escapeHtml(selectedResult.className || "Class")}</title>
+    <style>
+      *{box-sizing:border-box}
+      body{font-family:Arial,sans-serif;color:#111;margin:0;padding:18px}
+      .school-header{text-align:center;border-bottom:3px double #1e3a8a;padding-bottom:12px;margin-bottom:16px}
+      .school-header h1{font-size:21px;color:#1e3a8a;margin:0 0 5px}
+      .school-header h3{font-size:14px;margin:4px 0}
+      .school-header p{font-size:11px;margin:4px}
+      .title{text-align:center;background:#1e3a8a;color:#fff;padding:9px;font-weight:bold;margin-bottom:14px}
+      .details{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:13px;font-weight:bold;margin-bottom:12px}
+      table{width:100%;border-collapse:collapse}
+      th,td{border:1px solid #333;padding:9px;text-align:left;font-size:12px}
+      th{background:#e0e7ff}
+      tbody tr:nth-child(even){background:#f8fafc}
+      .note{font-size:11px;margin-top:12px}
+      @page{size:A4 portrait;margin:12mm}
+      @media print{body{padding:0}}
+    </style>
+  </head>
+  <body>
+    <header class="school-header">
+      <h1>AL-FARUQ INTEGRATED SCHOOL GOMBE</h1>
+      <h3>NURSERY &amp; PRIMARY SCHOOL</h3>
+      <p>Malam Innah, Second Bridge on the Way to the Emir's Palace, Gombe, Gombe State.</p>
+      <p><strong>Tel: 08066639480 | 08026203098</strong></p>
+    </header>
+    <div class="title">CLASS RESULT POSITION SHEET</div>
+    <div class="details">
+      <span>Class: ${escapeHtml(selectedResult.className || "-")}</span>
+      <span>Term: ${escapeHtml(resultTerm(selectedResult) || "-")}</span>
+      <span>Academic Session: ${escapeHtml(resultSession(selectedResult) || "-")}</span>
+    </div>
+    <table>
+      <thead><tr>
+        <th>S/N</th><th>Student Name</th><th>Admission No</th>
+        <th>Grand Total</th><th>Average</th><th>Position</th>
+      </tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <p class="note">Students are arranged from the highest average score to the lowest. Students with equal averages share the same position.</p>
+    <script>window.onload=function(){setTimeout(function(){window.print();},500);};<\/script>
+  </body>
+  </html>`);
+  printWindow.document.close();
+});
+
+$("refreshBtn").addEventListener("click",loadResults);
+["sessionFilter","termFilter","statusFilter"].forEach(id=>$(id).addEventListener("change",renderResults));
+loadResults();
+</script>
+</body>
+</html>

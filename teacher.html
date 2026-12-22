@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teacher Dashboard | AL-FARUQ INTEGRATED SCHOOL GOMBE</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f1f5f9;color:#1e293b}
+.topbar{background:#071b49;color:white;padding:15px 18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:8px;padding:4px;flex-shrink:0}
+.brand-title{font-size:17px;font-weight:bold;line-height:1.4}
+.brand-motto{font-size:12px;color:#e2e8f0;margin-top:3px;line-height:1.5}
+.container{max-width:1100px;margin:22px auto;padding:0 14px 40px}
+.card{background:white;padding:20px;border-radius:10px;box-shadow:0 2px 8px #00000012;margin-bottom:18px}
+h2,h3{color:#1e3a8a;margin-bottom:14px}
+.muted{color:#64748b;font-size:13px;line-height:1.6}
+label{display:block;font-weight:bold;margin:12px 0 6px;font-size:14px}
+select,input{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:6px;background:white;font-size:15px}
+button{border:0;border-radius:6px;padding:11px 17px;background:#15803d;color:white;font-size:14px;font-weight:bold;cursor:pointer;margin-top:12px}
+button:disabled{opacity:.55;cursor:not-allowed}
+.logout-btn{background:#dc2626;margin:0;padding:9px 13px}
+.blue-btn{background:#1e3a8a}
+.purple-btn{background:#7c3aed}
+.orange-btn{background:#b45309}
+.assignment-grid,.selection-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.info-bar{background:#e0e7ff;color:#1e3a8a;padding:12px;border-radius:7px;margin:14px 0;font-size:14px;line-height:1.6}
+.table-wrap{overflow-x:auto;width:100%;margin-top:12px}
+table{width:100%;border-collapse:collapse;min-width:850px}
+th,td{border:1px solid #cbd5e1;padding:9px;text-align:left;font-size:13px}
+th{background:#f8fafc;color:#1e293b}
+td input{width:75px;padding:7px}
+.badge{display:inline-block;padding:4px 8px;border-radius:4px;font-size:11px;font-weight:bold}
+.paid{background:#dcfce7;color:#14532d}
+.unpaid{background:#fee2e2;color:#991b1b}
+.outstanding{background:#fef3c7;color:#92400e}
+.status{margin-top:12px;font-weight:bold;font-size:14px;line-height:1.6}
+.error{color:#dc2626}
+.success{color:#15803d}
+.notice{color:#1e3a8a}
+.hidden{display:none!important}
+ul{list-style:none;margin-top:12px}
+li{padding:10px;border-bottom:1px solid #e2e8f0;font-size:14px;line-height:1.5}
+.result-card{border:1px solid #cbd5e1;border-radius:7px;padding:12px;margin-top:10px}
+.result-card strong{color:#1e3a8a}
+.result-status{display:inline-block;padding:4px 8px;border-radius:5px;background:#e0e7ff;color:#1e3a8a;font-size:12px;font-weight:bold;margin-top:8px}
+@media(max-width:600px){
+.assignment-grid,.selection-grid{grid-template-columns:1fr}
+.card{padding:15px}
+.topbar{align-items:flex-start}
+.brand img{width:48px;height:48px}
+.brand-title{font-size:14px}
+.topbar>.logout-btn{margin-left:auto}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="images/school-logo.jpg" alt="AL-FARUQ Integrated School Logo" onerror="this.style.display='none'">
+    <div>
+      <div class="brand-title">AL-FARUQ INTEGRATED SCHOOL GOMBE</div>
+      <div class="brand-motto">Knowledge, Discipline &amp; Empowerment · Teacher: <span id="teacherName">Teacher</span></div>
+    </div>
+  </div>
+  <button type="button" class="logout-btn" id="logoutBtn">Logout</button>
+</header>
+
+<main class="container">
+<section class="card">
+<h2>Teacher Dashboard</h2>
+<p class="muted">Select a class and subject assigned to your account. You can only enter marks for your assigned classes and subjects.</p>
+<div class="selection-grid">
+<div>
+<label for="termSelect">Academic Term</label>
+<select id="termSelect">
+<option value="First Term">First Term</option>
+<option value="Second Term">Second Term</option>
+<option value="Third Term">Third Term</option>
+</select>
+</div>
+<div>
+<label for="sessionSelect">Academic Session</label>
+<select id="sessionSelect">
+<option value="2026/2027">2026/2027</option>
+<option value="2027/2028">2027/2028</option>
+<option value="2028/2029">2028/2029</option>
+</select>
+</div>
+</div>
+<div class="assignment-grid">
+<div>
+<label for="assignmentSelect">Assigned Class &amp; Subject</label>
+<select id="assignmentSelect"><option value="">Loading assignments...</option></select>
+</div>
+</div>
+<div class="info-bar" id="assignmentInfo">Loading your assigned classes and subjects...</div>
+</section>
+
+<section class="card">
+<h3>Enter Student Scores</h3>
+<p class="muted">Continuous Assessment is out of 30. Examination is out of 70. Total is automatically calculated out of 100.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Admission No</th><th>Student Name</th><th>Fees Status</th><th>CA (30)</th><th>Exam (70)</th><th>Total (100)</th><th>Grade</th><th>Remark</th></tr></thead>
+<tbody id="studentsTableBody"><tr><td colspan="8">Choose an assigned class and subject.</td></tr></tbody>
+</table>
+</div>
+<button type="button" id="saveScoresBtn" disabled>Save Scores</button>
+<div class="status" id="saveStatus"></div>
+</section>
+
+<section class="card hidden" id="formMasterSection">
+<h2>Form Master Dashboard</h2>
+<p class="muted">As Form Master, you are responsible for checking that all subject teachers have submitted their marks before generating the class result.</p>
+<label for="formMasterClassSelect">Assigned Form Master Class</label>
+<select id="formMasterClassSelect"><option value="">Loading assigned class...</option></select>
+<div class="selection-grid">
+<div>
+<label for="fmTermSelect">Academic Term</label>
+<select id="fmTermSelect">
+<option value="First Term">First Term</option><option value="Second Term">Second Term</option><option value="Third Term">Third Term</option>
+</select>
+</div>
+<div>
+<label for="fmSessionSelect">Academic Session</label>
+<select id="fmSessionSelect">
+<option value="2026/2027">2026/2027</option><option value="2027/2028">2027/2028</option><option value="2028/2029">2028/2029</option>
+</select>
+</div>
+</div>
+<button type="button" class="blue-btn" id="checkCompletenessBtn">Check Submission Completeness</button>
+<div id="formMasterStatus" class="status"></div>
+<div id="completenessArea"></div>
+<button type="button" class="purple-btn hidden" id="generateResultBtn">Generate Class Result</button>
+</section>
+
+<section class="card hidden" id="returnedResultsSection">
+<h3>Results Returned by Admin</h3>
+<p class="muted">Review the Admin feedback, correct the relevant marks, and submit the class result again.</p>
+<div id="returnedResultsList"></div>
+</section>
+
+<section class="card hidden" id="myGeneratedResultsSection">
+<h3>My Generated Results</h3>
+<p class="muted">View the class results you have generated and submitted to Admin. The status will update when Admin reviews or publishes a result.</p>
+<div id="myGeneratedResultsList"></div>
+<button type="button" class="blue-btn" id="refreshGeneratedResultsBtn">Refresh Results</button>
+</section>
+</main>
+
+<script type="module">
+import {db} from "./firebase-config.js";
+import {collection,getDocs,query,where,doc,setDoc} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const $=id=>document.getElementById(id);
+let currentUser=null;
+let assignments=[];
+let activeAssignment=null;
+let formMasterClasses=[];
+let currentStudents=[];
+let currentSubjects=[];
+
+function showMessage(element,message,type="notice"){
+element.textContent=message;
+element.className=`status ${type}`;
+}
+function calculateGrade(total){
+if(total>=70)return {grade:"A",remark:"Excellent"};
+if(total>=60)return {grade:"B",remark:"Very Good"};
+if(total>=50)return {grade:"C",remark:"Good"};
+if(total>=45)return {grade:"D",remark:"Pass"};
+return {grade:"F",remark:"Fail"};
+}
+function ordinalPosition(position){
+const n=Number(position)||0,mod100=n%100;
+if(mod100>=11&&mod100<=13)return `${n}th`;
+switch(n%10){case 1:return `${n}st`;case 2:return `${n}nd`;case 3:return `${n}rd`;default:return `${n}th`;}
+}
+function safeNumber(value,max){
+if(value==="")return null;
+const n=Number(value);
+if(!Number.isFinite(n)||n<0||n>max)return null;
+return n;
+}
+function feesLabel(student){
+if(student.feesPaid===true||student.feesStatus==="Paid")return {text:"PAID",className:"paid"};
+if(Number(student.outstandingBalance||0)>0||student.feesStatus==="Outstanding")return {text:"OUTSTANDING",className:"outstanding"};
+return {text:"UNPAID",className:"unpaid"};
+}
+function getAssignments(user){
+const source=Array.isArray(user.assignedSubjects)?user.assignedSubjects:[];
+const cleaned=source.map(item=>({className:String(item?.className||"").trim(),subject:String(item?.subject||"").trim()})).filter(item=>item.className&&item.subject);
+const unique=new Map();
+cleaned.forEach(item=>unique.set(`${item.className}|||${item.subject}`,item));
+return [...unique.values()];
+}
+function safeId(value){return String(value).trim().replace(/[^a-zA-Z0-9_-]/g,"_");}
+function getResultId(className,admissionNo,subject,term,session){
+return [className,admissionNo,subject,term,session].map(safeId).join("_");
+}
+function renderAssignments(){
+const select=$("assignmentSelect");
+select.replaceChildren();
+if(!assignments.length){
+const option=document.createElement("option");option.value="";option.textContent="No assignment available";select.append(option);
+$("assignmentInfo").textContent="No class or subject has been assigned to your account. Please contact the Admin.";
+$("studentsTableBody").innerHTML='<tr><td colspan="8">No assigned class or subject.</td></tr>';
+$("saveScoresBtn").disabled=true;return;
+}
+const first=document.createElement("option");first.value="";first.textContent="-- Select Assigned Class and Subject --";select.append(first);
+assignments.forEach((item,index)=>{const option=document.createElement("option");option.value=String(index);option.textContent=`${item.className} — ${item.subject}`;select.append(option);});
+$("assignmentInfo").textContent=`You have ${assignments.length} assigned class/subject combination(s).`;
+}
+async function loadStudentsAndScores(assignment){
+activeAssignment=assignment;
+const tbody=$("studentsTableBody"),saveButton=$("saveScoresBtn");
+saveButton.disabled=true;tbody.innerHTML='<tr><td colspan="8">Loading students and saved scores...</td></tr>';$("saveStatus").textContent="";
+const term=$("termSelect").value,session=$("sessionSelect").value;
+$("assignmentInfo").textContent=`Class: ${assignment.className} | Subject: ${assignment.subject} | ${term} | ${session}`;
+try{
+const studentSnap=await getDocs(query(collection(db,"students"),where("className","==",assignment.className)));
+if(studentSnap.empty){tbody.innerHTML='<tr><td colspan="8">No students found in this class.</td></tr>';return;}
+const resultSnap=await getDocs(query(collection(db,"results"),where("className","==",assignment.className),where("subject","==",assignment.subject),where("term","==",term),where("session","==",session)));
+const existingScores=new Map();
+resultSnap.forEach(resultDoc=>{const result=resultDoc.data();if(result.admissionNo)existingScores.set(String(result.admissionNo),result);});
+tbody.replaceChildren();currentStudents=[];
+const sortedStudents=studentSnap.docs.map(studentDoc=>({id:studentDoc.id,...studentDoc.data()})).sort((a,b)=>String(a.fullName||"").localeCompare(String(b.fullName||"")));
+sortedStudents.forEach(student=>{
+const admissionNo=String(student.admissionNo||"").trim();if(!admissionNo)return;
+currentStudents.push(student);
+const previous=existingScores.get(admissionNo)||{},fee=feesLabel(student),row=document.createElement("tr");
+row.dataset.admissionNo=admissionNo;row.dataset.studentName=String(student.fullName||"");
+[admissionNo,String(student.fullName||"Unnamed Student")].forEach(value=>{const td=document.createElement("td");td.textContent=value;row.append(td);});
+const feeCell=document.createElement("td"),badge=document.createElement("span");badge.className=`badge ${fee.className}`;badge.textContent=fee.text;feeCell.append(badge);row.append(feeCell);
+const caCell=document.createElement("td"),caInput=document.createElement("input");
+caInput.type="number";caInput.min="0";caInput.max="30";caInput.step="1";caInput.className="ca-input";caInput.inputMode="numeric";caInput.value=previous.ca??"";caCell.append(caInput);row.append(caCell);
+const examCell=document.createElement("td"),examInput=document.createElement("input");
+examInput.type="number";examInput.min="0";examInput.max="70";examInput.step="1";examInput.className="exam-input";examInput.inputMode="numeric";examInput.value=previous.exam??"";examCell.append(examInput);row.append(examCell);
+const totalCell=document.createElement("td");totalCell.className="total-cell";
+const gradeCell=document.createElement("td");gradeCell.className="grade-cell";
+const remarkCell=document.createElement("td");remarkCell.className="remark-cell";row.append(totalCell,gradeCell,remarkCell);
+function updateRow(){
+const ca=safeNumber(caInput.value,30),exam=safeNumber(examInput.value,70);
+if(ca===null||exam===null){totalCell.textContent="—";gradeCell.textContent="—";remarkCell.textContent="—";return;}
+const total=ca+exam,result=calculateGrade(total);
+totalCell.textContent=String(total);gradeCell.textContent=result.grade;remarkCell.textContent=result.remark;
+}
+caInput.addEventListener("input",updateRow);examInput.addEventListener("input",updateRow);updateRow();tbody.append(row);
+});
+if(!tbody.children.length){tbody.innerHTML='<tr><td colspan="8">No valid student admission numbers were found.</td></tr>';return;}
+saveButton.disabled=false;
+}catch(error){
+console.error(error);tbody.innerHTML='<tr><td colspan="8">Unable to load students. Check your internet connection and Firebase rules.</td></tr>';
+showMessage($("saveStatus"),error.message||"Could not load class data.","error");
+}
+}
+async function saveScores(){
+if(!activeAssignment)return;
+const button=$("saveScoresBtn"),rows=document.querySelectorAll("#studentsTableBody tr[data-admission-no]");
+if(!rows.length)return;
+button.disabled=true;showMessage($("saveStatus"),"Saving scores...","notice");
+try{
+let savedCount=0;const term=$("termSelect").value,session=$("sessionSelect").value;
+for(const row of rows){
+const caRaw=row.querySelector(".ca-input").value,examRaw=row.querySelector(".exam-input").value;
+if(caRaw===""&&examRaw==="")continue;
+if(caRaw===""||examRaw==="")throw new Error(`Enter both CA and Examination scores for ${row.dataset.studentName}.`);
+const ca=safeNumber(caRaw,30),exam=safeNumber(examRaw,70);
+if(ca===null||exam===null)throw new Error(`Invalid score for ${row.dataset.studentName}. CA must be 0-30 and Examination must be 0-70.`);
+const total=ca+exam,{grade,remark}=calculateGrade(total),admissionNo=row.dataset.admissionNo;
+const docId=getResultId(activeAssignment.className,admissionNo,activeAssignment.subject,term,session);
+await setDoc(doc(db,"results",docId),{admissionNo,studentName:row.dataset.studentName,className:activeAssignment.className,subject:activeAssignment.subject,term,session,ca,exam,total,grade,remark,updatedBy:currentUser.username||currentUser.name||"Teacher",updatedAt:new Date().toISOString()},{merge:true});
+savedCount++;
+}
+showMessage($("saveStatus"),savedCount?`${savedCount} student score record(s) saved successfully.`:"No scores were entered.","success");
+}catch(error){console.error(error);showMessage($("saveStatus"),error.message||"Unable to save scores.","error");}
+finally{button.disabled=false;}
+}
+
+/* FORM MASTER FUNCTIONS */
+async function loadMyFormMasterClasses(){
+const section=$("formMasterSection"),select=$("formMasterClassSelect");select.innerHTML="";formMasterClasses=[];
+try{
+const snap=await getDocs(collection(db,"classFormMasters"));
+snap.forEach(d=>{const data=d.data();if(String(data.teacherId||"")===String(currentUser.id||currentUser.uid||""))formMasterClasses.push({id:d.id,...data});});
+if(!formMasterClasses.length){section.classList.add("hidden");return;}
+section.classList.remove("hidden");
+const first=document.createElement("option");first.value="";first.textContent="Select Your Form Master Class";select.append(first);
+formMasterClasses.forEach(item=>{const option=document.createElement("option");option.value=item.className;option.textContent=item.className;select.append(option);});
+}catch(error){console.error("Form Master loading error:",error);showMessage($("formMasterStatus"),"Unable to load Form Master assignments: "+error.message,"error");}
+}
+async function getSubjectsForClass(className){
+const teachersSnap=await getDocs(query(collection(db,"users"),where("role","==","teacher"))),subjects=new Set();
+teachersSnap.forEach(d=>{const teacher=d.data(),assigned=Array.isArray(teacher.assignedSubjects)?teacher.assignedSubjects:[];assigned.forEach(item=>{if(item.className===className&&item.subject)subjects.add(item.subject);});});
+return [...subjects];
+}
+async function checkCompleteness(){
+const className=$("formMasterClassSelect").value,term=$("fmTermSelect").value,session=$("fmSessionSelect").value,area=$("completenessArea"),generateButton=$("generateResultBtn");
+area.innerHTML="";generateButton.classList.add("hidden");
+if(!className){showMessage($("formMasterStatus"),"Please select your assigned class.","error");return;}
+showMessage($("formMasterStatus"),"Checking subject teacher submissions...","notice");
+try{
+const subjects=await getSubjectsForClass(className);currentSubjects=subjects;
+if(!subjects.length){showMessage($("formMasterStatus"),"No subject teacher assignments were found for this class.","error");return;}
+const studentsSnap=await getDocs(query(collection(db,"students"),where("className","==",className)));
+if(studentsSnap.empty){showMessage($("formMasterStatus"),"No students were found in this class.","error");return;}
+const students=studentsSnap.docs.map(d=>({id:d.id,...d.data()}));
+const resultsSnap=await getDocs(query(collection(db,"results"),where("className","==",className),where("term","==",term),where("session","==",session))),resultMap=new Map();
+resultsSnap.forEach(d=>{const x=d.data();resultMap.set(`${x.admissionNo}|||${x.subject}`,x);});
+let completeCount=0,missingCount=0;
+const report=document.createElement("div");report.className="result-card";
+const heading=document.createElement("h3");heading.textContent="Submission Report";report.append(heading);
+students.forEach(student=>{
+const studentBox=document.createElement("div");studentBox.className="result-card";
+const studentTitle=document.createElement("strong");studentTitle.textContent=`${student.fullName} (${student.admissionNo})`;studentBox.append(studentTitle);
+subjects.forEach(subject=>{
+const result=resultMap.get(`${student.admissionNo}|||${subject}`),line=document.createElement("p");line.style.marginTop="7px";
+if(result&&result.ca!==undefined&&result.exam!==undefined){line.textContent=`${subject}: Submitted`;line.style.color="#15803d";completeCount++;}
+else{line.textContent=`${subject}: Missing`;line.style.color="#dc2626";missingCount++;}
+studentBox.append(line);
+});
+report.append(studentBox);
+});
+area.append(report);
+if(missingCount>0){showMessage($("formMasterStatus"),`${missingCount} subject mark submission(s) are still missing. The class result cannot be generated yet.`,"error");return;}
+showMessage($("formMasterStatus"),"All assigned subject marks have been submitted. You can now generate the class result.","success");generateButton.classList.remove("hidden");
+}catch(error){console.error(error);showMessage($("formMasterStatus"),"Unable to check submissions: "+error.message,"error");}
+}
+async function generateClassResult(){
+const className=$("formMasterClassSelect").value,term=$("fmTermSelect").value,session=$("fmSessionSelect").value,button=$("generateResultBtn");
+if(!className)return;
+if(!confirm(`Generate the class result for ${className}, ${term}, ${session}?`))return;
+button.disabled=true;showMessage($("formMasterStatus"),"Generating class result...","notice");
+try{
+const studentsSnap=await getDocs(query(collection(db,"students"),where("className","==",className)));
+const resultsSnap=await getDocs(query(collection(db,"results"),where("className","==",className),where("term","==",term),where("session","==",session))),resultsByStudent=new Map();
+resultsSnap.forEach(d=>{const result=d.data();if(!resultsByStudent.has(result.admissionNo))resultsByStudent.set(result.admissionNo,[]);resultsByStudent.get(result.admissionNo).push({subject:result.subject,ca:result.ca,exam:result.exam,total:result.total,grade:result.grade,remark:result.remark});});
+const generatedStudents=[];
+studentsSnap.forEach(d=>{const student=d.data(),subjects=resultsByStudent.get(student.admissionNo)||[],total=subjects.reduce((sum,item)=>sum+Number(item.total||0),0),average=subjects.length?Number((total/subjects.length).toFixed(2)):0;generatedStudents.push({studentId:d.id,admissionNo:student.admissionNo||"",studentName:student.fullName||"",className,subjects,total,average,numberOfSubjects:subjects.length});});
+const rankedStudents=[...generatedStudents].sort((a,b)=>Number(b.average||0)-Number(a.average||0));
+let previousAverage=null,currentPosition=0;
+rankedStudents.forEach((student,index)=>{const averageValue=Number(student.average||0);if(previousAverage===null||averageValue!==previousAverage){currentPosition=index+1;previousAverage=averageValue;}student.position=currentPosition;});
+const positionByAdmission=new Map(rankedStudents.map(student=>[String(student.admissionNo),student.position]));
+generatedStudents.forEach(student=>{student.position=positionByAdmission.get(String(student.admissionNo))||0;});
+const resultId=[className,term,session].map(safeId).join("_");
+await setDoc(doc(db,"generatedResults",resultId),{className,term,session,students:generatedStudents,numberOfStudents:generatedStudents.length,numberOfSubjects:currentSubjects.length,status:"pending_admin_review",generatedBy:currentUser.name||currentUser.username||"Form Master",generatedAt:new Date().toISOString(),lastUpdatedAt:new Date().toISOString(),adminFeedback:"",returnedAt:null},{merge:true});
+showMessage($("formMasterStatus"),"Class result generated successfully and submitted for Admin review.","success");
+button.classList.add("hidden");await loadMyGeneratedResults();await loadReturnedResults();
+}catch(error){console.error(error);showMessage($("formMasterStatus"),"Unable to generate class result: "+error.message,"error");}
+finally{button.disabled=false;}
+}
+
+/* RETURNED RESULTS */
+async function loadReturnedResults(){
+const section=$("returnedResultsSection"),box=$("returnedResultsList");box.replaceChildren();
+try{
+const snap=await getDocs(collection(db,"generatedResults")),returned=[];
+snap.forEach(d=>{const x=d.data();if(x.status==="returned_to_form_master"&&formMasterClasses.some(c=>c.className===x.className))returned.push({id:d.id,...x});});
+if(!returned.length){section.classList.add("hidden");return;}
+section.classList.remove("hidden");
+returned.sort((a,b)=>String(b.lastUpdatedAt||b.generatedAt||"").localeCompare(String(a.lastUpdatedAt||a.generatedAt||"")));
+returned.forEach(item=>{
+const card=document.createElement("div");card.className="result-card";
+const title=document.createElement("strong");title.textContent=`${item.className} - ${item.term} - ${item.session}`;
+const feedback=document.createElement("p");feedback.style.marginTop="8px";feedback.textContent="Admin Feedback: "+(item.adminFeedback||"No feedback details provided.");
+const status=document.createElement("p");status.style.marginTop="8px";status.textContent="Status: Returned for correction";
+const button=document.createElement("button");button.className="blue-btn";button.textContent="Open Class for Correction";
+button.addEventListener("click",()=>{$("formMasterClassSelect").value=item.className;$("fmTermSelect").value=item.term;$("fmSessionSelect").value=item.session;$("formMasterSection").scrollIntoView({behavior:"smooth"});showMessage($("formMasterStatus"),"Please review the Admin feedback, correct any necessary subject marks, and check submissions again.","notice");});
+card.append(title,feedback,status,button);box.append(card);
+});
+}catch(error){console.error("Returned results loading error:",error);}
+}
+
+/* SHOW RESULTS GENERATED BY THIS FORM MASTER'S ASSIGNED CLASSES */
+async function loadMyGeneratedResults(){
+const section=$("myGeneratedResultsSection"),box=$("myGeneratedResultsList");box.replaceChildren();
+try{
+const snap=await getDocs(collection(db,"generatedResults")),mine=[];
+snap.forEach(d=>{const item=d.data();if(formMasterClasses.some(c=>c.className===item.className))mine.push({id:d.id,...item});});
+if(!mine.length){section.classList.remove("hidden");const empty=document.createElement("p");empty.className="muted";empty.textContent="You have not generated any class results yet.";box.append(empty);return;}
+section.classList.remove("hidden");
+mine.sort((a,b)=>String(b.lastUpdatedAt||b.generatedAt||"").localeCompare(String(a.lastUpdatedAt||a.generatedAt||"")));
+mine.forEach(item=>{
+const card=document.createElement("div");card.className="result-card";
+const title=document.createElement("strong");title.textContent=`${item.className} — ${item.term} — ${item.session}`;
+const status=document.createElement("div");status.className="result-status";
+const labels={pending_admin_review:"Pending Admin Review",returned_to_form_master:"Returned for Correction",approved:"Approved",published:"Published"};
+status.textContent=labels[item.status]||String(item.status||"Unknown");
+const details=document.createElement("p");details.style.marginTop="8px";details.textContent=`Students: ${Number(item.numberOfStudents||0)} | Subjects: ${Number(item.numberOfSubjects||0)}`;
+const viewButton=document.createElement("button");viewButton.type="button";viewButton.className="blue-btn";viewButton.textContent="View Result Details";
+const detailArea=document.createElement("div");detailArea.className="hidden";detailArea.style.marginTop="12px";
+viewButton.addEventListener("click",()=>{const isHidden=detailArea.classList.contains("hidden");detailArea.classList.toggle("hidden");viewButton.textContent=isHidden?"Hide Result Details":"View Result Details";});
+const date=document.createElement("p");date.className="muted";date.style.marginTop="6px";const dateValue=item.lastUpdatedAt||item.generatedAt;date.textContent="Last generated: "+(dateValue?new Date(dateValue).toLocaleString():"Not available");
+card.append(title,status,details,viewButton,detailArea,date);
+if(Array.isArray(item.students)&&item.students.length){
+const rankedForDisplay=[...item.students].sort((a,b)=>Number(b.average||0)-Number(a.average||0)),calculatedPositions=new Map();
+let lastAverage=null,lastPosition=0;
+rankedForDisplay.forEach((rankedStudent,index)=>{const avg=Number(rankedStudent.average||0);if(lastAverage===null||avg!==lastAverage){lastPosition=index+1;lastAverage=avg;}calculatedPositions.set(String(rankedStudent.admissionNo||rankedStudent.studentId||index),lastPosition);});
+item.students.forEach((student,index)=>{
+const studentCard=document.createElement("div");studentCard.className="result-card";
+const studentHeading=document.createElement("strong");studentHeading.textContent=`${student.studentName||"Student"} (${student.admissionNo||"No Admission No"})`;
+const summary=document.createElement("p");summary.style.marginTop="7px";
+const studentKey=String(student.admissionNo||student.studentId||index),position=Number(student.position||calculatedPositions.get(studentKey)||0);
+summary.textContent=`Position: ${position?ordinalPosition(position):"Not ranked"} | Total: ${Number(student.total||0)} | Average: ${Number(student.average||0)} | Subjects: ${Number(student.numberOfSubjects||0)}`;
+studentCard.append(studentHeading,summary);
+if(Array.isArray(student.subjects)&&student.subjects.length){
+const tableWrap=document.createElement("div");tableWrap.className="table-wrap";
+const table=document.createElement("table");table.style.minWidth="620px";
+const thead=document.createElement("thead"),headerRow=document.createElement("tr");
+["Subject","CA","Exam","Total","Grade","Remark"].forEach(label=>{const th=document.createElement("th");th.textContent=label;headerRow.append(th);});
+thead.append(headerRow);const tbody=document.createElement("tbody");
+student.subjects.forEach(subject=>{const row=document.createElement("tr");[subject.subject||"",subject.ca??"",subject.exam??"",subject.total??"",subject.grade||"",subject.remark||""].forEach(value=>{const td=document.createElement("td");td.textContent=String(value);row.append(td);});tbody.append(row);});
+table.append(thead,tbody);tableWrap.append(table);studentCard.append(tableWrap);
+}else{const noSubjects=document.createElement("p");noSubjects.className="muted";noSubjects.textContent="No subject score details were saved in this generated result.";studentCard.append(noSubjects);}
+detailArea.append(studentCard);
+});
+}else{const noDetails=document.createElement("p");noDetails.className="muted";noDetails.textContent="No student details were saved in this generated result.";detailArea.append(noDetails);}
+if(item.status==="returned_to_form_master"&&item.adminFeedback){const feedback=document.createElement("p");feedback.style.marginTop="8px";feedback.textContent="Admin Feedback: "+item.adminFeedback;card.append(feedback);}
+box.append(card);
+});
+}catch(error){console.error("Generated results loading error:",error);section.classList.remove("hidden");const errorText=document.createElement("p");errorText.className="error";errorText.textContent="Unable to load generated results: "+(error.message||"Please try again.");box.append(errorText);}
+}
+
+/* START DASHBOARD */
+async function startDashboard(){
+try{
+const raw=sessionStorage.getItem("currentUser");
+if(!raw){window.location.replace("index.html");return;}
+currentUser=JSON.parse(raw);
+if(!currentUser||currentUser.role!=="teacher"){sessionStorage.removeItem("currentUser");window.location.replace("index.html");return;}
+$("teacherName").textContent=currentUser.name||currentUser.username||"Teacher";
+assignments=getAssignments(currentUser);renderAssignments();
+await loadMyFormMasterClasses();await loadReturnedResults();await loadMyGeneratedResults();
+}catch(error){console.error(error);sessionStorage.removeItem("currentUser");window.location.replace("index.html");}
+}
+
+/* EVENT LISTENERS */
+$("assignmentSelect").addEventListener("change",async event=>{
+const index=event.target.value;
+if(index===""){activeAssignment=null;$("saveScoresBtn").disabled=true;$("studentsTableBody").innerHTML='<tr><td colspan="8">Choose an assigned class and subject.</td></tr>';return;}
+const assignment=assignments[Number(index)];if(assignment)await loadStudentsAndScores(assignment);
+});
+$("termSelect").addEventListener("change",async()=>{if(activeAssignment)await loadStudentsAndScores(activeAssignment);});
+$("sessionSelect").addEventListener("change",async()=>{if(activeAssignment)await loadStudentsAndScores(activeAssignment);});
+$("saveScoresBtn").addEventListener("click",saveScores);
+$("checkCompletenessBtn").addEventListener("click",checkCompleteness);
+$("generateResultBtn").addEventListener("click",generateClassResult);
+$("formMasterClassSelect").addEventListener("change",()=>{$("completenessArea").innerHTML="";$("generateResultBtn").classList.add("hidden");$("formMasterStatus").textContent="";});
+$("refreshGeneratedResultsBtn").addEventListener("click",async()=>{const button=$("refreshGeneratedResultsBtn");button.disabled=true;await loadMyGeneratedResults();await loadReturnedResults();button.disabled=false;});
+$("logoutBtn").addEventListener("click",()=>{sessionStorage.removeItem("currentUser");window.location.replace("index.html");});
+startDashboard();
+</script>
+</body>
+</html>

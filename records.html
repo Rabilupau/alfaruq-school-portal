@@ -1,0 +1,680 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Records | AL-FARUQ INTEGRATED SCHOOL GOMBE</title><style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;padding:0;color:#0f172a}
+.topbar{background:#071b49;color:white;padding:15px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.topbar strong{font-size:16px}
+.container{max-width:1100px;margin:20px auto;padding:0 15px 50px}
+.card{background:white;padding:20px;border-radius:10px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.07)}
+h3{margin-top:0;color:#071b49}
+.filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:16px}
+label{display:block;font-weight:bold;font-size:13px;margin-bottom:5px}
+input,select{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;background:white}
+button{padding:10px 14px;background:#0f766e;color:white;border:none;border-radius:6px;font-size:13px;font-weight:bold;cursor:pointer}
+button:hover{opacity:.9}
+.back-btn{background:#d6a928;color:#071b49}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:700px}
+th,td{border:1px solid #cbd5e1;padding:10px;text-align:left;font-size:13px}
+th{background:#e0e7ff;color:#1e3a8a}
+.badge-grad{background:#dbeafe;color:#1e40af;padding:4px 8px;border-radius:4px;font-size:11px;font-weight:bold}
+.badge-active{background:#dcfce7;color:#14532d;padding:4px 8px;border-radius:4px;font-size:11px;font-weight:bold}
+.student-link{background:none;color:#075985;padding:0;font-size:13px;text-align:left;text-decoration:underline;font-weight:bold}
+.student-link:hover{color:#d6a928}
+.empty{text-align:center;padding:25px;color:#64748b}
+#studentDetails{display:none}
+.details-header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-bottom:2px solid #d6a928;padding-bottom:14px;margin-bottom:18px}
+.details-header h3{margin:0}
+.close-btn{background:#dc2626}
+.details-section{margin-bottom:22px}
+.details-section h4{background:#071b49;color:white;padding:11px;border-radius:6px;margin:0 0 12px;font-size:14px}
+.details-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.detail-item{background:#f1f5f9;padding:12px;border-radius:7px;min-width:0}
+.detail-item small{display:block;color:#64748b;font-size:11px;margin-bottom:5px}
+.detail-item strong{display:block;color:#071b49;font-size:13px;overflow-wrap:anywhere;white-space:pre-wrap}
+.detail-wide{grid-column:1/-1}
+.no-data{color:#64748b;font-size:13px;padding:10px}
+.fee-paid{color:#15803d!important}
+.fee-unpaid{color:#b91c1c!important}
+.fee-outstanding{color:#b45309!important}
+.fee-table{min-width:500px}
+@media(max-width:500px){
+.details-grid{grid-template-columns:1fr}
+.detail-wide{grid-column:auto}
+.topbar{padding:13px}
+.container{margin:12px auto}
+.card{padding:15px}
+}
+</style></head><body><div class="topbar">
+  <div>
+    <strong>AL-FARUQ INTEGRATED SCHOOL GOMBE</strong>
+    <br>
+    <small>Student Records &amp; Alumni</small>
+  </div>
+  <button class="back-btn" type="button" onclick="window.location.href='admin.html'">
+    Back to Admin
+  </button>
+</div><div class="container">  <div class="card" id="recordsCard">
+    <h3>Student Records</h3><p style="font-size:13px;color:#64748b;margin-bottom:15px">
+  Click on any student's name to view complete student, parent/guardian information and school fees history.
+</p>
+
+<div class="filter-grid">
+  <div>
+    <label for="searchInput">Search Student</label>
+    <input type="text" id="searchInput" placeholder="Search by name or admission number">
+  </div>
+
+  <div>
+    <label for="statusFilter">Filter by Class / Status</label>
+    <select id="statusFilter">
+      <option value="ALL">All Students</option>
+      <option value="Graduated">Graduated Only</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="feesSessionFilter">Fees Academic Session</label>
+    <select id="feesSessionFilter">
+      <option value="2026/2027">2026/2027</option>
+      <option value="2025/2026">2025/2026</option>
+      <option value="2027/2028">2027/2028</option>
+      <option value="2028/2029">2028/2029</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="feesTermFilter">Fees Term</label>
+    <select id="feesTermFilter">
+      <option value="First Term">First Term</option>
+      <option value="Second Term">Second Term</option>
+      <option value="Third Term">Third Term</option>
+    </select>
+  </div>
+</div>
+
+<p style="font-size:12px;color:#64748b;margin-bottom:12px">
+  The Fees Status column shows the payment record for the selected academic session and term.
+</p>
+
+<div class="table-wrap">
+  <table>
+    <thead>
+      <tr>
+        <th>S/N</th>
+        <th>Admission No</th>
+        <th>Student Name</th>
+        <th>Current Class / Status</th>
+        <th>Class History</th>
+        <th>Fees Status</th>
+      </tr>
+    </thead>
+    <tbody id="recordsTableBody">
+      <tr><td colspan="6" class="empty">Loading records...</td></tr>
+    </tbody>
+  </table>
+</div>
+
+  </div>  <div class="card" id="studentDetails"><div class="details-header">
+  <div>
+    <h3 id="detailsStudentName">Student Information</h3>
+    <small style="color:#64748b">Complete Student &amp; Parent/Guardian Record</small>
+  </div>
+  <button class="close-btn" onclick="closeStudentDetails()">Close Details</button>
+</div>
+
+<div class="details-section">
+  <h4>STUDENT INFORMATION</h4>
+  <div class="details-grid" id="studentInfoGrid"></div>
+</div>
+
+<div class="details-section">
+  <h4>PARENT / GUARDIAN INFORMATION</h4>
+  <div class="details-grid" id="parentInfoGrid"></div>
+</div>
+
+<div class="details-section">
+  <h4>SCHOOL FEES PAYMENT HISTORY</h4>
+  <div class="table-wrap" id="feesInfoGrid"></div>
+</div>
+
+<div class="details-section">
+  <h4>OTHER STUDENT RECORDS</h4>
+  <div class="details-grid" id="otherInfoGrid"></div>
+</div>
+
+  </div>
+</div><script type="module">
+
+import { db } from "./firebase-config.js";
+
+import {
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+
+// ADMIN SECURITY CHECK
+
+const userRaw = sessionStorage.getItem("currentUser");
+
+if (!userRaw) {
+  window.location.href = "index.html";
+  throw new Error("Admin login required");
+}
+
+let currentUser;
+
+try {
+  currentUser = JSON.parse(userRaw);
+} catch(error) {
+  sessionStorage.removeItem("currentUser");
+  window.location.href = "index.html";
+  throw error;
+}
+
+if (!currentUser || currentUser.role !== "admin") {
+  window.location.href = "index.html";
+  throw new Error("Admin access only");
+}
+
+
+// ELEMENTS
+
+const searchInput = document.getElementById("searchInput");
+const statusFilter = document.getElementById("statusFilter");
+const feesSessionFilter = document.getElementById("feesSessionFilter");
+const feesTermFilter = document.getElementById("feesTermFilter");
+const tbody = document.getElementById("recordsTableBody");
+const studentDetails = document.getElementById("studentDetails");
+
+let allStudents = [];
+
+
+// SAFE TEXT
+
+function safe(value) {
+  return String(value ?? "");
+}
+
+function escapeHTML(value) {
+  return safe(value).replace(/[&<>"']/g, char => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[char]);
+}
+
+
+// FIELD LABELS
+
+function formatLabel(key) {
+  return key
+    .replace(/([A-Z])/g," $1")
+    .replace(/[_-]/g," ")
+    .replace(/\b\w/g, letter => letter.toUpperCase());
+}
+
+
+// VALUE FORMAT
+
+function formatValue(value) {
+
+  if (value === null || value === undefined || value === "") {
+    return "-";
+  }
+
+  if (typeof value === "boolean") {
+    return value ? "Yes" : "No";
+  }
+
+  if (Array.isArray(value)) {
+    return value.map(item => {
+      if (typeof item === "object" && item !== null) {
+        return JSON.stringify(item);
+      }
+      return String(item);
+    }).join(", ");
+  }
+
+  if (typeof value === "object") {
+    return JSON.stringify(value, null, 2);
+  }
+
+  return String(value);
+}
+
+
+// GET FEE RECORD FOR SELECTED SESSION AND TERM
+
+function getSelectedFeeRecord(student) {
+
+  const session = feesSessionFilter.value;
+  const term = feesTermFilter.value;
+
+  const fees = student.feesBySession || {};
+  const sessionFees = fees[session] || {};
+
+  return sessionFees[term] || null;
+}
+
+
+// FORMAT FEE STATUS
+
+function getFeeStatus(student) {
+
+  const record = getSelectedFeeRecord(student);
+
+  if (!record || !record.status) {
+    return "NO RECORD";
+  }
+
+  const status = String(record.status).toUpperCase();
+
+  if (status === "PAID") return "PAID";
+
+  if (status === "UNPAID") return "UNPAID";
+
+  if (status === "OUTSTANDING") {
+    return "OUTSTANDING" +
+      (Number(record.outstandingBalance) > 0
+        ? " (₦" + Number(record.outstandingBalance).toLocaleString("en-NG") + ")"
+        : "");
+  }
+
+  return status;
+}
+
+
+// DISPLAY DETAILS GRID
+
+function displayFields(containerId, data, excludedFields = []) {
+
+  const container = document.getElementById(containerId);
+  container.innerHTML = "";
+
+  const entries = Object.entries(data || {}).filter(([key,value]) => {
+    return !excludedFields.includes(key)
+      && value !== undefined
+      && value !== null
+      && value !== "";
+  });
+
+  if (entries.length === 0) {
+    container.innerHTML =
+      '<p class="no-data">No additional information available.</p>';
+    return;
+  }
+
+  entries.forEach(([key,value]) => {
+
+    const item = document.createElement("div");
+    item.className = "detail-item";
+
+    if (typeof value === "object") {
+      item.classList.add("detail-wide");
+    }
+
+    const label = document.createElement("small");
+    label.textContent = formatLabel(key);
+
+    const content = document.createElement("strong");
+    content.textContent = formatValue(value);
+
+    item.appendChild(label);
+    item.appendChild(content);
+    container.appendChild(item);
+  });
+}
+
+
+// DISPLAY COMPLETE FEES HISTORY
+
+function displayFeesHistory(student) {
+
+  const container = document.getElementById("feesInfoGrid");
+  const feesBySession = student.feesBySession || {};
+
+  container.innerHTML = "";
+
+  const sessions = Object.keys(feesBySession).sort();
+
+  if (sessions.length === 0) {
+    container.innerHTML =
+      '<p class="no-data">No term-by-term school fees records have been saved for this student.</p>';
+    return;
+  }
+
+  let html = `
+    <table class="fee-table">
+      <thead>
+        <tr>
+          <th>Academic Session</th>
+          <th>Term</th>
+          <th>Payment Status</th>
+          <th>Outstanding Balance</th>
+        </tr>
+      </thead>
+      <tbody>
+  `;
+
+  const terms = ["First Term","Second Term","Third Term"];
+  let hasRecords = false;
+
+  sessions.forEach(session => {
+
+    const sessionData = feesBySession[session] || {};
+
+    terms.forEach(term => {
+
+      const record = sessionData[term];
+
+      if (!record || !record.status) return;
+
+      hasRecords = true;
+
+      const status = String(record.status).toUpperCase();
+
+      let statusClass = "";
+
+      if (status === "PAID") statusClass = "fee-paid";
+      if (status === "UNPAID") statusClass = "fee-unpaid";
+      if (status === "OUTSTANDING") statusClass = "fee-outstanding";
+
+      const balance = status === "OUTSTANDING"
+        ? "₦" + Number(record.outstandingBalance || 0).toLocaleString("en-NG")
+        : "₦0";
+
+      html += `
+        <tr>
+          <td>${escapeHTML(session)}</td>
+          <td>${escapeHTML(term)}</td>
+          <td class="${statusClass}"><strong>${escapeHTML(status)}</strong></td>
+          <td>${escapeHTML(balance)}</td>
+        </tr>
+      `;
+    });
+  });
+
+  html += "</tbody></table>";
+
+  if (!hasRecords) {
+    container.innerHTML =
+      '<p class="no-data">No term-by-term school fees records have been saved for this student.</p>';
+    return;
+  }
+
+  container.innerHTML = html;
+}
+
+
+// LOAD RECORDS
+
+async function loadRecords() {
+
+  try {
+
+    const classSnap = await getDocs(collection(db,"classes"));
+
+    classSnap.forEach(docSnap => {
+
+      const d = docSnap.data();
+
+      if (d.className) {
+
+        const exists = [...statusFilter.options]
+          .some(option => option.value === d.className);
+
+        if (!exists) {
+
+          const opt = document.createElement("option");
+          opt.value = d.className;
+          opt.textContent = d.className;
+
+          statusFilter.appendChild(opt);
+        }
+      }
+    });
+
+
+    const studentSnap = await getDocs(collection(db,"students"));
+
+    allStudents = [];
+
+    studentSnap.forEach(docSnap => {
+      allStudents.push({
+        id:docSnap.id,
+        ...docSnap.data()
+      });
+    });
+
+    renderTable();
+
+  } catch(error) {
+
+    console.error("Student records error:",error);
+
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="6" class="empty">
+          Unable to load student records. Please check your internet connection or Firestore permissions.
+        </td>
+      </tr>
+    `;
+  }
+}
+
+
+// RENDER STUDENT TABLE
+
+function renderTable() {
+
+  const term = searchInput.value.trim().toLowerCase();
+  const filterVal = statusFilter.value;
+
+  const filtered = allStudents.filter(s => {
+
+    const matchesText =
+      safe(s.fullName).toLowerCase().includes(term) ||
+      safe(s.admissionNo).toLowerCase().includes(term);
+
+    const matchesClass =
+      filterVal === "ALL" ||
+      (filterVal === "Graduated"
+        ? s.className === "Graduated"
+        : s.className === filterVal);
+
+    return matchesText && matchesClass;
+  });
+
+  tbody.innerHTML = "";
+
+  if (filtered.length === 0) {
+
+    tbody.innerHTML = `
+      <tr>
+        <td colspan="6" class="empty">
+          No matching student records found.
+        </td>
+      </tr>
+    `;
+
+    return;
+  }
+
+
+  filtered.forEach((s,index) => {
+
+    const isGrad = s.className === "Graduated";
+
+    const classBadge = isGrad
+      ? '<span class="badge-grad">Graduated</span>'
+      : `<span class="badge-active">${escapeHTML(s.className || "-")}</span>`;
+
+    const history =
+      Array.isArray(s.classHistory) && s.classHistory.length > 0
+      ? s.classHistory.join(" → ")
+      : (s.className || "-");
+
+    const feesStatus = getFeeStatus(s);
+
+    const tr = document.createElement("tr");
+
+    tr.innerHTML = `
+      <td>${index + 1}</td>
+      <td>${escapeHTML(s.admissionNo || "-")}</td>
+      <td>
+        <button type="button"
+          class="student-link"
+          data-student-id="${escapeHTML(s.id)}">
+          ${escapeHTML(s.fullName || "Unnamed Student")}
+        </button>
+      </td>
+      <td>${classBadge}</td>
+      <td>${escapeHTML(history)}</td>
+      <td>${escapeHTML(feesStatus)}</td>
+    `;
+
+    tbody.appendChild(tr);
+  });
+
+
+  tbody.querySelectorAll(".student-link").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+      const studentId = button.dataset.studentId;
+
+      const selectedStudent = allStudents.find(s => s.id === studentId);
+
+      if (selectedStudent) {
+        showStudentDetails(selectedStudent);
+      }
+    });
+  });
+}
+
+
+// SHOW FULL STUDENT DETAILS
+
+function showStudentDetails(student) {
+
+  document.getElementById("detailsStudentName").textContent =
+    student.fullName || "Student Information";
+
+
+  const parentFields = [
+    "parentName",
+    "parentFullName",
+    "parentRelationship",
+    "parentPhone",
+    "alternativePhone",
+    "parentEmail",
+    "parentAddress",
+    "guardianName",
+    "guardianPhone",
+    "guardianEmail",
+    "guardianAddress",
+    "fatherName",
+    "fatherPhone",
+    "motherName",
+    "motherPhone"
+  ];
+
+
+  const studentFields = {};
+  const parentData = {};
+  const otherData = {};
+
+
+  const studentKnownFields = [
+    "fullName",
+    "admissionNo",
+    "className",
+    "gender",
+    "dateOfBirth",
+    "dob",
+    "age",
+    "address",
+    "admissionDate",
+    "status",
+    "classHistory",
+    "phone",
+    "email",
+    "religion"
+  ];
+
+
+  Object.entries(student).forEach(([key,value]) => {
+
+    if (key === "id" || key === "feesBySession") return;
+
+    const lowerKey = key.toLowerCase();
+
+    const isParentField =
+      parentFields.includes(key) ||
+      lowerKey.startsWith("parent") ||
+      lowerKey.startsWith("guardian") ||
+      lowerKey.startsWith("father") ||
+      lowerKey.startsWith("mother");
+
+    if (isParentField) {
+      parentData[key] = value;
+    } else if (studentKnownFields.includes(key)) {
+      studentFields[key] = value;
+    } else {
+      otherData[key] = value;
+    }
+  });
+
+
+  displayFields("studentInfoGrid",studentFields);
+  displayFields("parentInfoGrid",parentData);
+  displayFeesHistory(student);
+  displayFields("otherInfoGrid",otherData);
+
+
+  studentDetails.style.display = "block";
+
+  studentDetails.scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+}
+
+
+// CLOSE DETAILS
+
+window.closeStudentDetails = function() {
+
+  studentDetails.style.display = "none";
+
+  document.getElementById("recordsCard").scrollIntoView({
+    behavior:"smooth",
+    block:"start"
+  });
+};
+
+
+// SEARCH AND FILTERS
+
+searchInput.addEventListener("input",renderTable);
+
+statusFilter.addEventListener("change",renderTable);
+
+feesSessionFilter.addEventListener("change",renderTable);
+
+feesTermFilter.addEventListener("change",renderTable);
+
+
+// START
+
+loadRecords();
+
+</script></body>
+</html>

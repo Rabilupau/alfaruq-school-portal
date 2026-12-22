@@ -1,0 +1,1458 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Dashboard - AL-FARUQ INTEGRATED SCHOOL GOMBE</title><style>
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f1f5f9;margin:0;color:#172033}
+.topbar{background:#071b49;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;border-bottom:4px solid #d6a928}
+.brand{display:flex;align-items:center;gap:12px;min-width:220px}
+.brand img{width:58px;height:58px;object-fit:contain;background:#fff;border-radius:8px;padding:4px}
+.brand-title{font-weight:bold;font-size:17px}
+.brand-motto{font-size:11px;color:#f4d779;margin-top:4px}
+.topbar-actions{display:flex;gap:8px;flex-wrap:wrap}
+.settings-link{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;margin:0;background:#d6a928;color:#071b49;padding:8px 14px;min-height:38px;font-weight:bold;border:2px solid #f4d779;position:relative;z-index:5}
+.topbar-actions #openSettingsBtn{display:inline-flex!important;visibility:visible!important}
+[hidden]{display:none!important}
+.container{max-width:950px;margin:20px auto;padding:0 15px 50px}
+.card{background:#fff;padding:20px;border-radius:8px;margin-bottom:20px;box-shadow:0 2px 6px #0001}
+h3{margin-top:0;color:#1e3a8a}
+label{display:block;margin-top:10px;font-weight:bold;font-size:14px}
+input,select,textarea{width:100%;padding:10px;margin-top:4px;border:1px solid #cbd5e1;border-radius:6px;font-size:14px;background:#fff}
+textarea{min-height:75px;resize:vertical}
+.section-note{font-size:13px;color:#475569;margin:8px 0}
+button{margin-top:12px;padding:10px 16px;background:#1e3a8a;color:white;border:0;border-radius:6px;font-size:14px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.6}
+.nav-green-btn{margin:0;background:#15803d;padding:8px 12px}
+.nav-indigo-btn{margin:0;background:#0f766e;padding:8px 12px}
+.logout-btn,.delete-btn{background:#dc2626}
+.logout-btn{margin:0;padding:8px 12px}
+.refresh-btn{background:#475569}
+.promote-btn,.paid-btn{background:#15803d}
+.delete-btn,.paid-btn,.unpaid-btn{margin:0;padding:6px 10px;font-size:12px}
+.unpaid-btn{background:#b45309}
+.saved-badge{display:block;margin-top:10px;padding:9px;background:#dcfce7;border-left:4px solid #15803d;color:#14532d;border-radius:4px}
+.saving-text{display:block;margin-top:10px;color:#1e3a8a;font-weight:bold}
+.error-text{color:#dc2626;font-size:13px;margin-top:8px;font-weight:bold}
+ul{padding:0;list-style:none;margin-top:15px}
+li{display:flex;justify-content:space-between;align-items:center;padding:9px 10px;border-bottom:1px solid #e2e8f0;font-size:14px;gap:10px;flex-wrap:wrap}
+.row-actions{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.student-check-row{display:flex;align-items:center;gap:10px;padding:8px;border-bottom:1px solid #e2e8f0;font-size:14px}
+.student-check-row input{width:auto;margin:0}
+.assignment-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;margin-top:8px;align-items:end}
+.assignment-row button{margin-top:4px;background:#dc2626;padding:8px 10px}
+.edit-btn{background:#0f766e;margin:0;padding:6px 10px;font-size:12px}
+.form-master-btn{background:#7c3aed;margin:0;padding:6px 10px;font-size:12px}
+.edit-panel{border:1px solid #cbd5e1;border-radius:8px;padding:15px;margin-top:15px;background:#f8fafc}
+.settings-results li{align-items:flex-start}
+.settings-actions{display:flex;gap:7px;flex-wrap:wrap}
+.settings-actions button{margin:0;padding:7px 10px;font-size:12px}
+.archive-btn{background:#b45309}
+.restore-btn{background:#15803d}
+.permanent-delete-btn{background:#b91c1c}
+.settings-warning{background:#fff7ed;border-left:4px solid #d97706;padding:10px;border-radius:5px;color:#7c2d12;font-size:13px;margin:10px 0}
+.edit-panel[hidden]{display:none}
+small{display:block;color:#475569;margin-top:5px}
+.fee-summary{font-size:12px;color:#475569;margin-top:5px}
+@media(max-width:560px){
+.assignment-row{grid-template-columns:1fr}
+.card{padding:15px}
+.brand img{width:48px;height:48px}
+.brand-title{font-size:14px}
+.topbar-actions{width:100%}
+.topbar-actions button{flex:1}
+}
+</style></head><body><div class="topbar">
+ <div class="brand">
+  <img src="images/school-logo.jpg" alt="AL-FARUQ School Logo" onerror="this.style.display='none'">
+  <div>
+   <div class="brand-title">AL-FARUQ INTEGRATED SCHOOL GOMBE</div>
+   <div class="brand-motto">Knowledge, Discipline &amp; Empowerment · Admin: <span id="adminName"></span></div>
+  </div>
+ </div>
+ <div class="topbar-actions">
+  <button type="button" class="nav-indigo-btn" onclick="location.href='records.html'">Student Records</button>
+  <button type="button" class="nav-green-btn" onclick="location.href='result.html'">Result Sheet</button>
+  <button type="button" class="settings-link" id="openSettingsBtn">Settings</button>
+  <button type="button" class="logout-btn" id="logoutBtn">Logout</button>
+ </div>
+</div><div class="container">
+<div id="globalError" class="error-text"></div><div class="card">
+<h3>Add Class</h3>
+<form id="classForm">
+<label for="className">Class Name</label>
+<input id="className" placeholder="e.g. Primary 1" required>
+<button id="saveClassBtn">Save Class</button>
+<button type="button" class="refresh-btn" id="refreshBtn">Refresh Lists</button>
+<div id="classStatus"></div>
+</form>
+<ul id="classList"></ul>
+</div><div class="card">
+<h3>Add Subject</h3>
+<form id="subjectForm">
+<label for="subjectName">Subject Name</label>
+<input id="subjectName" placeholder="e.g. Mathematics" required>
+<button id="saveSubjectBtn">Save Subject</button>
+<div id="subjectStatus"></div>
+</form>
+<ul id="subjectList"></ul>
+</div><div class="card">
+<h3>Add Student</h3>
+<form id="studentForm">
+<label for="studentName">Student Full Name</label>
+<input id="studentName" placeholder="e.g. Musa Ibrahim" required><label for="admissionNo">Admission Number</label>
+<input id="admissionNo" placeholder="e.g. ADM/001" required>
+
+<label for="studentClass">Class</label>
+<select id="studentClass" required><option value="">Loading classes...</option></select>
+
+<h3 style="margin:22px 0 5px">Parent / Guardian Details</h3>
+<p class="section-note">The Parent Phone Number will be used with the Admission Number when checking results.</p><label for="parentFullName">Parent Full Name</label>
+<input id="parentFullName" placeholder="e.g. Ibrahim Musa" required>
+
+<label for="parentRelationship">Relationship to Student</label>
+<select id="parentRelationship" required>
+
+<option value="">Select Relationship</option>
+<option value="Father">Father</option>
+<option value="Mother">Mother</option>
+<option value="Guardian">Guardian</option>
+</select><label for="parentPhone">Parent Phone Number</label>
+<input type="tel" id="parentPhone" placeholder="e.g. 08012345678" inputmode="tel" required>
+
+<label for="alternativePhone">Alternative Phone Number (Optional)</label>
+<input type="tel" id="alternativePhone" placeholder="e.g. 08087654321" inputmode="tel">
+
+<label for="parentAddress">Parent Address (Optional)</label>
+
+<textarea id="parentAddress" placeholder="Enter parent's residential address"></textarea><p class="section-note">Fees are now recorded separately for each Academic Session and Term in the School Fees Payment section below.</p><button id="saveStudentBtn">Save Student</button>
+
+<div id="studentStatus"></div>
+</form>
+<ul id="studentList"></ul>
+</div><!-- TERM-BASED SCHOOL FEES --><div class="card">
+<h3>School Fees Payment</h3><label for="feesSession">Academic Session</label>
+<select id="feesSession">
+
+<option value="">Select Academic Session</option>
+<option>2025/2026</option>
+<option>2026/2027</option>
+<option>2027/2028</option>
+<option>2028/2029</option>
+<option>2029/2030</option>
+<option>2030/2031</option>
+</select><label for="feesTerm">Select Term</label>
+<select id="feesTerm">
+
+<option value="">Select Term</option>
+<option value="First Term">First Term</option>
+<option value="Second Term">Second Term</option>
+<option value="Third Term">Third Term</option>
+</select><label for="feesFilterClass">Select Class</label>
+<select id="feesFilterClass"><option value="">Select Class</option></select>
+
+<p class="section-note">Select a Session, Term and Class. Each student's payment status is saved separately for the selected Term.</p>
+<div id="feesStatusMsg"></div>
+<ul id="feesStudentList"></ul>
+</div><div class="card">
+<h3>Promote Students to Another Class / Graduated</h3>
+<label for="fromClassSelect">Current Class (From)</label>
+<select id="fromClassSelect"><option value="">Select Current Class</option></select>
+<div id="promoteStudentsBox" style="margin-top:12px"></div><label for="toClassSelect">New Class (Promote To)</label>
+<select id="toClassSelect"><option value="">Select New Class</option></select>
+
+<button type="button" class="promote-btn" id="promoteBtn">Promote Selected Students</button>
+
+<div id="promoteStatus"></div>
+</div><div class="card">
+<h3>Create Teacher Account</h3>
+<form id="teacherForm">
+<label for="teacherName">Teacher Name</label>
+<input id="teacherName" placeholder="e.g. Malam Usman" required><label for="teacherUsername">Username</label>
+<input id="teacherUsername" placeholder="e.g. usman_math" required>
+
+<label for="teacherPassword">Password</label>
+<input type="password" id="teacherPassword" placeholder="Enter password" required>
+
+<label>Assigned Classes and Subjects</label>
+
+<div id="teacherAssignments"></div><button type="button" class="refresh-btn" id="addAssignmentBtn">+ Add Another Class / Subject</button>
+<button id="saveTeacherBtn">Create Teacher</button>
+
+<div id="teacherStatus"></div>
+</form><ul id="teacherList"></ul><div class="edit-panel" id="editTeacherPanel" hidden>
+<h3>Edit Teacher</h3>
+<form id="editTeacherForm">
+<input type="hidden" id="editTeacherId"><label for="editTeacherName">Teacher Name</label>
+<input id="editTeacherName" required>
+
+<label for="editTeacherUsername">Username</label>
+<input id="editTeacherUsername" required>
+
+<label for="editTeacherPassword">New Password (optional)</label>
+<input type="password" id="editTeacherPassword" placeholder="Leave blank to keep current password">
+
+<label>Assigned Classes and Subjects</label>
+
+<div id="editTeacherAssignments"></div><button type="button" class="refresh-btn" id="addEditAssignmentBtn">+ Add Another Class / Subject</button>
+<button id="updateTeacherBtn">Save Teacher Changes</button>
+<button type="button" class="delete-btn" id="cancelEditTeacherBtn">Cancel</button>
+
+<div id="editTeacherStatus"></div>
+</form>
+</div>
+</div><div class="card">
+<h3>Assign Form Master</h3>
+<label for="formMasterClass">Select Class</label>
+<select id="formMasterClass"><option value="">Select Class</option></select><label for="formMasterTeacher">Select Teacher</label>
+<select id="formMasterTeacher"><option value="">Select Teacher</option></select>
+
+<button type="button" id="saveFormMasterBtn">Assign Form Master</button>
+
+<div id="formMasterStatus"></div>
+<p><small>The Form Master checks that all marks have been submitted before generating the class result.</small></p>
+<ul id="formMasterList"></ul>
+</div><div class="card" id="settingsSection" hidden>
+<button type="button" class="refresh-btn" id="backDashboardBtn">← Back to Dashboard</button>
+<h3>Settings — Records Management</h3>
+<p class="section-note">Search for a record here to archive, restore, or permanently delete it. Ordinary lists no longer show Delete buttons.</p><div class="settings-warning">
+<strong>Important:</strong> Permanent deletion cannot be undone. Deleting a student, teacher, class, subject, or Form Master assignment here does not automatically delete historical result documents or related records.
+</div><label for="settingsCategory">Select Record Type</label>
+<select id="settingsCategory">
+
+<option value="students">Students</option>
+<option value="teachers">Teachers</option>
+<option value="classes">Classes</option>
+<option value="subjects">Subjects</option>
+<option value="formMasters">Form Master Assignments</option>
+</select><label for="settingsSearch">Search by name, admission number, username, class or subject</label>
+<input id="settingsSearch" type="search" placeholder="Type to search...">
+
+<button type="button" class="refresh-btn" id="settingsRefreshBtn">Refresh Records</button>
+
+<div id="settingsStatus" aria-live="polite"></div>
+<ul id="settingsResults" class="settings-results"><li>Select a record type to begin.</li></ul>
+</div>
+</div><script type="module">
+import {db} from "./firebase-config.js";
+import {
+ collection,addDoc,getDocs,updateDoc,deleteDoc,doc,query,where,
+ arrayUnion,setDoc,runTransaction
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const $=id=>document.getElementById(id);
+
+const userRaw=sessionStorage.getItem("currentUser");
+if(!userRaw){
+ location.href="index.html";
+ throw new Error("Admin session missing");
+}
+
+let currentUser;
+try{
+ currentUser=JSON.parse(userRaw);
+}catch(e){
+ sessionStorage.removeItem("currentUser");
+ location.href="index.html";
+ throw e;
+}
+
+if(currentUser.role!=="admin"){
+ sessionStorage.removeItem("currentUser");
+ location.href="index.html";
+ throw new Error("Admin access only");
+}
+
+$("adminName").textContent=currentUser.name||"Admin";
+$("logoutBtn").addEventListener("click",()=>{
+ sessionStorage.removeItem("currentUser");
+ location.href="index.html";
+});
+
+const globalError=$("globalError");
+
+$("openSettingsBtn").addEventListener("click",()=>{
+ document.querySelectorAll(".container > .card").forEach(card=>{
+  if(card.id!=="settingsSection")card.hidden=true;
+ });
+ $("settingsSection").hidden=false;
+ loadSettingsRecords();
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+
+$("backDashboardBtn").addEventListener("click",()=>{
+ $("settingsSection").hidden=true;
+ document.querySelectorAll(".container > .card").forEach(card=>{
+  if(card.id!=="settingsSection")card.hidden=false;
+ });
+ window.scrollTo({top:0,behavior:"smooth"});
+});
+
+let availableClasses=[];
+let availableSubjects=[];
+let teacherCache=[];
+
+function showSaving(el,msg="Saving..."){
+ el.innerHTML=`<span class="saving-text">${msg}</span>`;
+}
+function showSaved(el,msg){
+ el.innerHTML=`<div class="saved-badge">✓ ${msg}</div>`;
+}
+function showErr(el,msg){
+ el.innerHTML=`<div class="error-text">✗ ${msg}</div>`;
+}
+
+/* TEACHER ASSIGNMENT ROWS */
+function addTeacherAssignmentRow(classValue="",subjectValue=""){
+ const box=$("teacherAssignments");
+ const row=document.createElement("div");
+ row.className="assignment-row";
+
+ const c=document.createElement("select");
+ const s=document.createElement("select");
+ c.className="assignment-class";
+ s.className="assignment-subject";
+ c.required=s.required=true;
+
+ function fill(sel,items,label,value){
+  sel.innerHTML="";
+  const first=document.createElement("option");
+  first.value="";
+  first.textContent=label;
+  sel.appendChild(first);
+
+  items.forEach(v=>{
+   const o=document.createElement("option");
+   o.value=v;
+   o.textContent=v;
+   sel.appendChild(o);
+  });
+  sel.value=value;
+ }
+
+ fill(c,availableClasses,"Select Class",classValue);
+ fill(s,availableSubjects,"Select Subject",subjectValue);
+
+ const remove=document.createElement("button");
+ remove.type="button";
+ remove.textContent="Remove";
+
+ remove.addEventListener("click",()=>{
+  if(box.children.length>1)row.remove();
+  else{c.value="";s.value="";}
+ });
+
+ row.append(c,s,remove);
+ box.appendChild(row);
+}
+
+$("addAssignmentBtn").addEventListener("click",()=>addTeacherAssignmentRow());
+
+function refreshAssignmentOptions(){
+ document.querySelectorAll("#teacherAssignments .assignment-row").forEach(row=>{
+  const c=row.querySelector(".assignment-class");
+  const s=row.querySelector(".assignment-subject");
+  const cv=c.value,sv=s.value;
+
+  const fill=(el,arr,label,val)=>{
+   el.innerHTML="";
+   const o=document.createElement("option");
+   o.value="";
+   o.textContent=label;
+   el.appendChild(o);
+
+   arr.forEach(v=>{
+    const x=document.createElement("option");
+    x.value=v;
+    x.textContent=v;
+    el.appendChild(x);
+   });
+   el.value=val;
+  };
+
+  fill(c,availableClasses,"Select Class",cv);
+  fill(s,availableSubjects,"Select Subject",sv);
+ });
+}
+
+/* LOAD CLASSES, SUBJECTS, STUDENTS, FEES AND TEACHERS */
+async function loadDropdownsAndLists(){
+ globalError.textContent="";
+
+ try{
+  const classSnap=await getDocs(collection(db,"classes"));
+  availableClasses=[];
+  $("classList").innerHTML="";
+
+  classSnap.forEach(d=>{
+   const x=d.data();
+   if(!x.className)return;
+
+   availableClasses.push(x.className);
+
+   const li=document.createElement("li");
+   const span=document.createElement("span");
+   span.textContent=x.className;
+   li.append(span);
+   $("classList").appendChild(li);
+  });
+
+  if(!availableClasses.length){
+   $("classList").innerHTML="<li>No classes saved yet.</li>";
+  }
+
+  function fillSelect(id,items,first,all=false,graduated=false){
+   const el=$(id);
+   const old=el.value;
+   el.innerHTML="";
+
+   if(all){
+    const o=document.createElement("option");
+    o.value="ALL";
+    o.textContent="All Classes";
+    el.appendChild(o);
+   }else{
+    const o=document.createElement("option");
+    o.value="";
+    o.textContent=first;
+    el.appendChild(o);
+   }
+
+   items.forEach(v=>{
+    const o=document.createElement("option");
+    o.value=v;
+    o.textContent=v;
+    el.appendChild(o);
+   });
+
+   if(graduated){
+    const o=document.createElement("option");
+    o.value="Graduated";
+    o.textContent="Graduated (Completed School)";
+    el.appendChild(o);
+   }
+
+   if(old)el.value=old;
+  }
+
+  fillSelect("studentClass",availableClasses,"Select Class");
+  fillSelect("fromClassSelect",availableClasses,"Select Current Class");
+  fillSelect("toClassSelect",availableClasses,"Select New Class",false,true);
+  fillSelect("feesFilterClass",availableClasses,"Select Class");
+  fillSelect("formMasterClass",availableClasses,"Select Class");
+
+  refreshAssignmentOptions();
+
+  const subjectSnap=await getDocs(collection(db,"subjects"));
+  availableSubjects=[];
+  $("subjectList").innerHTML="";
+
+  subjectSnap.forEach(d=>{
+   const x=d.data();
+   if(!x.subjectName)return;
+
+   availableSubjects.push(x.subjectName);
+
+   const li=document.createElement("li");
+   const span=document.createElement("span");
+   span.textContent=x.subjectName;
+   li.append(span);
+   $("subjectList").appendChild(li);
+  });
+
+  if(!availableSubjects.length){
+   $("subjectList").innerHTML="<li>No subjects saved yet.</li>";
+  }
+
+  refreshAssignmentOptions();
+
+  /* STUDENT LIST AND TERM FEES */
+  const studentSnap=await getDocs(collection(db,"students"));
+  $("studentList").innerHTML="";
+  $("feesStudentList").innerHTML="";
+
+  const filter=$("feesFilterClass").value;
+  const selectedSession=$("feesSession").value;
+  const selectedTerm=$("feesTerm").value;
+  let shown=0;
+
+  if(studentSnap.empty){
+   $("studentList").innerHTML="<li>No students saved yet.</li>";
+   $("feesStudentList").innerHTML="<li>No students available.</li>";
+  }
+
+  studentSnap.forEach(d=>{
+   const x=d.data();
+   if(x.archived===true)return;
+
+   const li=document.createElement("li");
+   const span=document.createElement("span");
+
+   span.textContent=
+    `${x.fullName||"Unnamed"} (${x.admissionNo||"No admission number"}) - ${x.className||"No class"}`;
+
+   li.append(span);
+   $("studentList").appendChild(li);
+
+   if(filter && x.className===filter && selectedSession && selectedTerm){
+    shown++;
+
+    const sessionFees=(x.feesBySession||{})[selectedSession]||{};
+    const payment=sessionFees[selectedTerm]||{};
+    const currentStatus=payment.status||"Unpaid";
+    const balance=Number(payment.outstandingBalance||0);
+
+    const fli=document.createElement("li");
+    const info=document.createElement("span");
+    const actions=document.createElement("div");
+    actions.className="row-actions";
+
+    const statusSelect=document.createElement("select");
+    statusSelect.style.width="140px";
+
+    ["Paid","Unpaid","Outstanding"].forEach(value=>{
+     const option=document.createElement("option");
+     option.value=value;
+     option.textContent=value;
+     statusSelect.appendChild(option);
+    });
+
+    statusSelect.value=currentStatus;
+
+    const amountWrap=document.createElement("div");
+    const amountInput=document.createElement("input");
+
+    amountInput.type="number";
+    amountInput.min="0.01";
+    amountInput.step="0.01";
+    amountInput.placeholder="Balance ₦";
+    amountInput.value=balance>0?String(balance):"";
+    amountInput.style.width="125px";
+
+    amountWrap.style.display=currentStatus==="Outstanding"?"block":"none";
+    amountWrap.appendChild(amountInput);
+
+    statusSelect.addEventListener("change",()=>{
+     amountWrap.style.display=
+      statusSelect.value==="Outstanding"?"block":"none";
+    });
+
+    info.textContent=
+     `${x.fullName||"Unnamed"} (${x.admissionNo||""}) — ${selectedTerm}: ${currentStatus.toUpperCase()}${balance>0?" (₦"+balance.toLocaleString()+")":""}`;
+
+    const save=document.createElement("button");
+    save.className="paid-btn";
+    save.textContent="Save Status";
+
+    save.addEventListener("click",async()=>{
+     const status=statusSelect.value;
+     const amount=Number(amountInput.value);
+
+     if(status==="Outstanding" &&
+       (!amountInput.value||!Number.isFinite(amount)||amount<=0)){
+      showErr($("feesStatusMsg"),"Enter a valid outstanding balance.");
+      return;
+     }
+
+     save.disabled=true;
+
+     try{
+      const studentRef=doc(db,"students",d.id);
+
+      const updatedSessionFees={
+       ...(x.feesBySession||{})
+      };
+
+      const updatedTermFees={
+       ...(updatedSessionFees[selectedSession]||{})
+      };
+
+      updatedTermFees[selectedTerm]={
+       status,
+       outstandingBalance:status==="Outstanding"?amount:0,
+       updatedAt:new Date().toISOString(),
+       updatedBy:currentUser.name||"Admin"
+      };
+
+      updatedSessionFees[selectedSession]=updatedTermFees;
+
+      await updateDoc(studentRef,{
+       feesBySession:updatedSessionFees
+      });
+
+      showSaved(
+       $("feesStatusMsg"),
+       `${x.fullName}: ${selectedSession} - ${selectedTerm} saved as ${status}.`
+      );
+
+      await loadDropdownsAndLists();
+
+     }catch(err){
+      showErr($("feesStatusMsg"),err.message);
+     }finally{
+      save.disabled=false;
+     }
+    });
+
+    actions.append(statusSelect,amountWrap,save);
+    fli.append(info,actions);
+    $("feesStudentList").appendChild(fli);
+   }
+  });
+
+  if(!filter||!selectedSession||!selectedTerm){
+   $("feesStudentList").innerHTML=
+    "<li>Please select Academic Session, Term and Class.</li>";
+  }else if(shown===0){
+   $("feesStudentList").innerHTML=
+    "<li>No students found in selected class.</li>";
+  }
+
+  /* TEACHERS */
+  const teachers=await getDocs(
+   query(collection(db,"users"),where("role","==","teacher"))
+  );
+
+  teacherCache=[];
+  $("teacherList").innerHTML="";
+  $("formMasterTeacher").innerHTML='<option value="">Select Teacher</option>';
+
+  if(teachers.empty){
+   $("teacherList").innerHTML="<li>No teachers created yet.</li>";
+  }
+
+  teachers.forEach(d=>{
+   const t=d.data();
+   if(t.archived===true)return;
+
+   teacherCache.push({id:d.id,...t});
+
+   const assign=Array.isArray(t.assignedSubjects)
+    ?t.assignedSubjects.map(a=>`${a.className} - ${a.subject}`).join("; ")
+    :"None";
+
+   const li=document.createElement("li");
+   const span=document.createElement("span");
+   const actions=document.createElement("div");
+   const edit=document.createElement("button");
+   const option=document.createElement("option");
+
+   span.textContent=
+    `${t.name||"Teacher"} (${t.username||""}) -> ${assign||"None"}`;
+
+   actions.className="row-actions";
+   edit.className="edit-btn";
+   edit.textContent="Edit";
+   edit.addEventListener("click",()=>openTeacherEditor(d.id,t));
+
+   actions.append(edit);
+   li.append(span,actions);
+   $("teacherList").appendChild(li);
+
+   option.value=d.id;
+   option.textContent=`${t.name||"Teacher"} (${t.username||""})`;
+   $("formMasterTeacher").appendChild(option);
+  });
+
+  await loadFormMasterAssignments();
+
+ }catch(e){
+  console.error(e);
+  globalError.textContent="Failed to load data from Firestore: "+e.message;
+ }
+}
+
+$("refreshBtn").addEventListener("click",loadDropdownsAndLists);
+$("feesFilterClass").addEventListener("change",loadDropdownsAndLists);
+$("feesSession").addEventListener("change",loadDropdownsAndLists);
+$("feesTerm").addEventListener("change",loadDropdownsAndLists);
+
+loadDropdownsAndLists();
+
+/* ADD CLASS */
+$("classForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const name=$("className").value.trim();
+ const btn=$("saveClassBtn");
+ if(!name)return;
+
+ btn.disabled=true;
+ showSaving($("classStatus"),"Saving class...");
+
+ try{
+  await addDoc(collection(db,"classes"),{className:name});
+  $("className").value="";
+  showSaved($("classStatus"),`"${name}" added.`);
+  await loadDropdownsAndLists();
+ }catch(err){
+  showErr($("classStatus"),err.message);
+ }finally{
+  btn.disabled=false;
+ }
+});
+
+/* ADD SUBJECT */
+$("subjectForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const name=$("subjectName").value.trim();
+ const btn=$("saveSubjectBtn");
+ if(!name)return;
+
+ btn.disabled=true;
+ showSaving($("subjectStatus"),"Saving subject...");
+
+ try{
+  await addDoc(collection(db,"subjects"),{subjectName:name});
+  $("subjectName").value="";
+  showSaved($("subjectStatus"),`"${name}" added.`);
+  await loadDropdownsAndLists();
+ }catch(err){
+  showErr($("subjectStatus"),err.message);
+ }finally{
+  btn.disabled=false;
+ }
+});
+
+/* ADD STUDENT: DUPLICATE ADMISSION NUMBERS BLOCKED */
+$("studentForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const fullName=$("studentName").value.trim();
+ const admissionNo=$("admissionNo").value.trim();
+ const className=$("studentClass").value;
+
+ const parentFullName=$("parentFullName").value.trim();
+ const parentRelationship=$("parentRelationship").value;
+ const parentPhone=$("parentPhone").value.trim();
+ const alternativePhone=$("alternativePhone").value.trim();
+ const parentAddress=$("parentAddress").value.trim();
+
+ const btn=$("saveStudentBtn");
+
+ if(!fullName||!admissionNo||!className){
+  showErr($("studentStatus"),"Fill all student fields and select a class.");
+  return;
+ }
+
+ if(!parentFullName||!parentRelationship||!parentPhone){
+  showErr($("studentStatus"),"Please enter the required parent/guardian details.");
+  return;
+ }
+
+ const parentPhoneDigits=parentPhone.replace(/\D/g,"");
+ const alternativePhoneDigits=alternativePhone.replace(/\D/g,"");
+
+ if(parentPhoneDigits.length<10||parentPhoneDigits.length>15){
+  showErr($("studentStatus"),"Enter a valid Parent Phone Number (10 to 15 digits).");
+  return;
+ }
+
+ if(alternativePhone&&(alternativePhoneDigits.length<10||alternativePhoneDigits.length>15)){
+  showErr($("studentStatus"),"Enter a valid Alternative Phone Number (10 to 15 digits).");
+  return;
+ }
+
+ const normalizedAdmission=admissionNo.trim().toLowerCase();
+
+ if(!normalizedAdmission){
+  showErr($("studentStatus"),"Enter a valid Admission Number.");
+  return;
+ }
+
+ btn.disabled=true;
+ showSaving($("studentStatus"),"Checking Admission Number and saving student...");
+
+ try{
+  const allStudents=await getDocs(collection(db,"students"));
+
+  const duplicateLegacy=allStudents.docs.some(student=>
+   String(student.data().admissionNo||"").trim().toLowerCase()===normalizedAdmission
+  );
+
+  if(duplicateLegacy){
+   showErr($("studentStatus"),"This Admission Number already exists. Please use a different number.");
+   return;
+  }
+
+  const studentId="ADM_"+encodeURIComponent(normalizedAdmission);
+  const studentRef=doc(db,"students",studentId);
+
+  const studentData={
+   fullName,
+   admissionNo,
+   admissionNoKey:normalizedAdmission,
+   className,
+   classHistory:[className],
+   parentFullName,
+   parentRelationship,
+   parentPhone,
+   alternativePhone,
+   parentAddress,
+   feesBySession:{}
+  };
+
+  await runTransaction(db,async transaction=>{
+   const existing=await transaction.get(studentRef);
+   if(existing.exists())throw new Error("DUPLICATE_ADMISSION_NUMBER");
+   transaction.set(studentRef,studentData);
+  });
+
+  $("studentForm").reset();
+
+  showSaved(
+   $("studentStatus"),
+   `Student "${fullName}" and parent/guardian details added successfully.`
+  );
+
+  await loadDropdownsAndLists();
+
+ }catch(err){
+  if(err.message==="DUPLICATE_ADMISSION_NUMBER"){
+   showErr($("studentStatus"),"This Admission Number already exists. Please use a different number.");
+  }else{
+   showErr($("studentStatus"),"Could not save student: "+err.message);
+  }
+ }finally{
+  btn.disabled=false;
+ }
+});
+
+/* STUDENT PROMOTION */
+$("fromClassSelect").addEventListener("change",async e=>{
+ const from=e.target.value;
+ const box=$("promoteStudentsBox");
+ $("promoteStatus").innerHTML="";
+
+ if(!from){
+  box.innerHTML="";
+  return;
+ }
+
+ box.textContent="Loading students...";
+
+ try{
+  const snap=await getDocs(
+   query(collection(db,"students"),where("className","==",from))
+  );
+
+  if(snap.empty){
+   box.textContent="No students in this class.";
+   return;
+  }
+
+  box.innerHTML="";
+
+  const allRow=document.createElement("div");
+  const all=document.createElement("input");
+  const allLabel=document.createElement("label");
+
+  allRow.className="student-check-row";
+  all.type="checkbox";
+  all.id="selectAllPromote";
+  all.checked=true;
+  allLabel.htmlFor=all.id;
+  allLabel.textContent="Select / Unselect All";
+
+  allRow.append(all,allLabel);
+  box.appendChild(allRow);
+
+  snap.forEach(d=>{
+   const x=d.data();
+   if(x.archived===true)return;
+
+   const row=document.createElement("div");
+   const cb=document.createElement("input");
+   const label=document.createElement("span");
+
+   row.className="student-check-row";
+   cb.type="checkbox";
+   cb.className="promote-checkbox";
+   cb.value=d.id;
+   cb.checked=true;
+
+   label.textContent=`${x.fullName} (${x.admissionNo})`;
+   row.append(cb,label);
+   box.appendChild(row);
+  });
+
+  all.addEventListener("change",()=>{
+   box.querySelectorAll(".promote-checkbox").forEach(cb=>{
+    cb.checked=all.checked;
+   });
+  });
+
+ }catch(err){
+  showErr($("promoteStatus"),err.message);
+ }
+});
+
+$("promoteBtn").addEventListener("click",async()=>{
+ const from=$("fromClassSelect").value;
+ const to=$("toClassSelect").value;
+ const btn=$("promoteBtn");
+ const status=$("promoteStatus");
+
+ const selected=Array.from(
+  document.querySelectorAll(".promote-checkbox:checked")
+ );
+
+ if(!from||!to){
+  showErr(status,"Select both current class and new class.");
+  return;
+ }
+
+ if(from===to){
+  showErr(status,"Current class and new class cannot be the same.");
+  return;
+ }
+
+ if(!selected.length){
+  showErr(status,"Select at least one student.");
+  return;
+ }
+
+ if(!confirm(`Promote ${selected.length} student(s) from ${from} to ${to}?`))return;
+
+ btn.disabled=true;
+ showSaving(status,"Promoting students...");
+
+ try{
+  for(const cb of selected){
+   await updateDoc(doc(db,"students",cb.value),{
+    className:to,
+    classHistory:arrayUnion(to)
+   });
+  }
+
+  showSaved(status,`${selected.length} student(s) moved from ${from} to ${to}.`);
+  await loadDropdownsAndLists();
+  $("promoteStudentsBox").innerHTML="";
+
+ }catch(err){
+  showErr(status,"Promotion error: "+err.message);
+ }finally{
+  btn.disabled=false;
+ }
+});
+
+/* EDIT TEACHER ASSIGNMENTS */
+function addEditAssignmentRow(classValue="",subjectValue=""){
+ const box=$("editTeacherAssignments");
+ const row=document.createElement("div");
+ row.className="assignment-row";
+
+ const c=document.createElement("select");
+ const sub=document.createElement("select");
+
+ c.className="edit-assignment-class";
+ sub.className="edit-assignment-subject";
+ c.required=sub.required=true;
+
+ const fill=(el,items,label,value)=>{
+  el.innerHTML="";
+  const first=document.createElement("option");
+  first.value="";
+  first.textContent=label;
+  el.appendChild(first);
+
+  items.forEach(v=>{
+   const o=document.createElement("option");
+   o.value=v;
+   o.textContent=v;
+   el.appendChild(o);
+  });
+
+  el.value=value;
+ };
+
+ fill(c,availableClasses,"Select Class",classValue);
+ fill(sub,availableSubjects,"Select Subject",subjectValue);
+
+ const remove=document.createElement("button");
+ remove.type="button";
+ remove.textContent="Remove";
+
+ remove.addEventListener("click",()=>{
+  if(box.children.length>1)row.remove();
+  else{c.value="";sub.value="";}
+ });
+
+ row.append(c,sub,remove);
+ box.appendChild(row);
+}
+
+function openTeacherEditor(id,t){
+ $("editTeacherPanel").hidden=false;
+ $("editTeacherId").value=id;
+ $("editTeacherName").value=t.name||"";
+ $("editTeacherUsername").value=t.username||"";
+ $("editTeacherPassword").value="";
+ $("editTeacherAssignments").innerHTML="";
+
+ const assignments=Array.isArray(t.assignedSubjects)?t.assignedSubjects:[];
+
+ if(assignments.length){
+  assignments.forEach(a=>{
+   addEditAssignmentRow(a.className||"",a.subject||"");
+  });
+ }else{
+  addEditAssignmentRow();
+ }
+
+ $("editTeacherStatus").innerHTML="";
+ $("editTeacherPanel").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+$("addEditAssignmentBtn").addEventListener("click",()=>addEditAssignmentRow());
+
+$("cancelEditTeacherBtn").addEventListener("click",()=>{
+ $("editTeacherPanel").hidden=true;
+});
+
+$("editTeacherForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const id=$("editTeacherId").value;
+ const name=$("editTeacherName").value.trim();
+ const username=$("editTeacherUsername").value.trim();
+ const password=$("editTeacherPassword").value.trim();
+
+ const rows=Array.from(
+  document.querySelectorAll("#editTeacherAssignments .assignment-row")
+ );
+
+ const assignments=rows.map(r=>({
+  className:r.querySelector(".edit-assignment-class").value,
+  subject:r.querySelector(".edit-assignment-subject").value
+ }));
+
+ if(!name||!username||!assignments.length||assignments.some(a=>!a.className||!a.subject)){
+  showErr($("editTeacherStatus"),"Complete teacher details and every assignment row.");
+  return;
+ }
+
+ if(new Set(assignments.map(a=>a.className+"__"+a.subject)).size!==assignments.length){
+  showErr($("editTeacherStatus"),"Duplicate class/subject assignment found.");
+  return;
+ }
+
+ const update={name,username,assignedSubjects:assignments};
+ if(password)update.password=password;
+
+ const btn=$("updateTeacherBtn");
+ btn.disabled=true;
+ showSaving($("editTeacherStatus"),"Updating teacher...");
+
+ try{
+  await updateDoc(doc(db,"users",id),update);
+  showSaved($("editTeacherStatus"),"Teacher details updated successfully.");
+  $("editTeacherPanel").hidden=true;
+  await loadDropdownsAndLists();
+ }catch(err){
+  showErr($("editTeacherStatus"),err.message);
+ }finally{
+  btn.disabled=false;
+ }
+});
+
+/* FORM MASTER */
+async function loadFormMasterAssignments(){
+ const list=$("formMasterList");
+ list.innerHTML="";
+
+ try{
+  const snap=await getDocs(collection(db,"classFormMasters"));
+
+  if(snap.empty){
+   list.innerHTML="<li>No Form Masters assigned yet.</li>";
+   return;
+  }
+
+  snap.forEach(d=>{
+   const x=d.data();
+   const li=document.createElement("li");
+   const label=document.createElement("span");
+
+   label.textContent=
+    `${x.className||d.id}: ${x.teacherName||x.name||"Teacher"}`;
+
+   li.append(label);
+   list.appendChild(li);
+  });
+
+ }catch(err){
+  console.error("Form Master load:",err);
+  list.innerHTML="<li>Could not load Form Master assignments: "+err.message+"</li>";
+ }
+}
+
+$("saveFormMasterBtn").addEventListener("click",async()=>{
+ const className=$("formMasterClass").value;
+ const teacherId=$("formMasterTeacher").value;
+ const teacher=teacherCache.find(t=>t.id===teacherId);
+ const btn=$("saveFormMasterBtn");
+
+ if(!className||!teacher){
+  showErr($("formMasterStatus"),"Select both class and teacher.");
+  return;
+ }
+
+ const safeId=className.trim()
+  .replace(/[\\/#?]/g,"_")
+  .replace(/\s+/g,"_");
+
+ btn.disabled=true;
+ showSaving($("formMasterStatus"),"Assigning Form Master...");
+
+ try{
+  await setDoc(doc(db,"classFormMasters",safeId),{
+   className,
+   teacherId:teacher.id,
+   teacherName:teacher.name||"",
+   teacherUsername:teacher.username||"",
+   assignedAt:new Date().toISOString(),
+   assignedBy:currentUser.name||"Admin",
+   status:"active"
+  });
+
+  showSaved(
+   $("formMasterStatus"),
+   `${teacher.name||teacher.username} is now Form Master for ${className}.`
+  );
+
+  await loadFormMasterAssignments();
+
+ }catch(err){
+  showErr($("formMasterStatus"),err.message);
+ }finally{
+  btn.disabled=false;
+ }
+});
+
+/* SETTINGS: ARCHIVE, RESTORE AND PERMANENT DELETE */
+const settingsCollections={
+ students:"students",
+ teachers:"users",
+ classes:"classes",
+ subjects:"subjects",
+ formMasters:"classFormMasters"
+};
+
+function settingsLabel(type,x,id){
+ if(type==="students")
+  return `${x.fullName||"Unnamed student"} — ${x.admissionNo||"No admission number"} — ${x.className||"No class"}`;
+
+ if(type==="teachers")
+  return `${x.name||"Teacher"} — ${x.username||"No username"}`;
+
+ if(type==="classes")return x.className||id;
+ if(type==="subjects")return x.subjectName||id;
+
+ return `${x.className||id} — ${x.teacherName||x.teacherUsername||"No teacher"}`;
+}
+
+function settingsSearchText(type,x,id){
+ return (
+  settingsLabel(type,x,id)+" "+
+  (x.parentFullName||"")+" "+
+  (x.teacherUsername||"")
+ ).toLowerCase();
+}
+
+async function loadSettingsRecords(){
+ const type=$("settingsCategory").value;
+ const term=$("settingsSearch").value.trim().toLowerCase();
+ const list=$("settingsResults");
+ const status=$("settingsStatus");
+
+ list.innerHTML="";
+ status.textContent="Loading records...";
+
+ try{
+  const col=settingsCollections[type];
+  let snap;
+
+  if(type==="teachers"){
+   snap=await getDocs(query(collection(db,col),where("role","==","teacher")));
+  }else{
+   snap=await getDocs(collection(db,col));
+  }
+
+  let count=0;
+
+  snap.forEach(d=>{
+   const x=d.data();
+   const label=settingsLabel(type,x,d.id);
+   const archived=x.archived===true;
+
+   if(term&&!settingsSearchText(type,x,d.id).includes(term))return;
+
+   count++;
+
+   const li=document.createElement("li");
+   const info=document.createElement("span");
+   const actions=document.createElement("div");
+
+   info.textContent=label+(archived?" — ARCHIVED":"");
+   actions.className="settings-actions";
+
+   if(type==="teachers"){
+    const edit=document.createElement("button");
+    edit.className="edit-btn";
+    edit.textContent="Edit Teacher";
+
+    edit.addEventListener("click",()=>{
+     $("settingsSection").hidden=true;
+
+     document.querySelectorAll(".container > .card").forEach(card=>{
+      if(card.id!=="settingsSection")card.hidden=false;
+     });
+
+     openTeacherEditor(d.id,x);
+    });
+
+    actions.appendChild(edit);
+   }
+
+   if(type==="formMasters"){
+    const classSelect=document.createElement("select");
+    const teacherSelect=document.createElement("select");
+    const saveChange=document.createElement("button");
+
+    classSelect.style.maxWidth="150px";
+    teacherSelect.style.maxWidth="180px";
+
+    const classFirst=document.createElement("option");
+    classFirst.value="";
+    classFirst.textContent="Select class";
+    classSelect.appendChild(classFirst);
+
+    availableClasses.forEach(name=>{
+     const o=document.createElement("option");
+     o.value=name;
+     o.textContent=name;
+     classSelect.appendChild(o);
+    });
+
+    classSelect.value=x.className||"";
+
+    const teacherFirst=document.createElement("option");
+    teacherFirst.value="";
+    teacherFirst.textContent="Select Form Master";
+    teacherSelect.appendChild(teacherFirst);
+
+    teacherCache.forEach(t=>{
+     const o=document.createElement("option");
+     o.value=t.id;
+     o.textContent=t.name||t.username||"Teacher";
+     teacherSelect.appendChild(o);
+    });
+
+    teacherSelect.value=x.teacherId||"";
+    saveChange.textContent="Save Change";
+    saveChange.className="edit-btn";
+
+    saveChange.addEventListener("click",async()=>{
+     const newClass=classSelect.value;
+     const newTeacher=teacherCache.find(t=>t.id===teacherSelect.value);
+
+     if(!newClass||!newTeacher){
+      showErr(status,"Select both a class and a teacher.");
+      return;
+     }
+
+     const newId=newClass.trim()
+      .replace(/[\\/#?]/g,"_")
+      .replace(/\s+/g,"_");
+
+     if(!confirm(`Change Form Master assignment to ${newTeacher.name||newTeacher.username} for ${newClass}?`))return;
+
+     try{
+      await setDoc(doc(db,"classFormMasters",newId),{
+       className:newClass,
+       teacherId:newTeacher.id,
+       teacherName:newTeacher.name||"",
+       teacherUsername:newTeacher.username||"",
+       assignedAt:new Date().toISOString(),
+       assignedBy:currentUser.name||"Admin",
+       status:"active"
+      });
+
+      if(newId!==d.id){
+       await deleteDoc(doc(db,"classFormMasters",d.id));
+      }
+
+      showSaved(status,"Form Master assignment updated.");
+      await loadSettingsRecords();
+      await loadFormMasterAssignments();
+
+     }catch(err){
+      showErr(status,"Could not update Form Master: "+err.message);
+     }
+    });
+
+    actions.append(classSelect,teacherSelect,saveChange);
+   }
+
+   if(type==="students"||type==="teachers"){
+    const archive=document.createElement("button");
+    archive.className=archived?"restore-btn":"archive-btn";
+    archive.textContent=archived?"Restore":"Archive";
+
+    archive.addEventListener("click",async()=>{
+     const action=archived?"restore":"archive";
+
+     if(!confirm(
+      `${action.toUpperCase()} this record? ${
+       type==="students"
+       ?"Historical result records will remain unchanged."
+       :"Existing teacher assignments will remain unchanged."
+      }`
+     ))return;
+
+     try{
+      await updateDoc(doc(db,col,d.id),archived
+       ?{
+        archived:false,
+        status:"active",
+        restoredAt:new Date().toISOString(),
+        restoredBy:currentUser.name||"Admin"
+       }
+       :{
+        archived:true,
+        status:"archived",
+        archivedAt:new Date().toISOString(),
+        archivedBy:currentUser.name||"Admin"
+       }
+      );
+
+      showSaved(status,`${label} ${archived?"restored":"archived"}.`);
+      await loadSettingsRecords();
+      await loadDropdownsAndLists();
+
+     }catch(err){
+      showErr(status,err.message);
+     }
+    });
+
+    actions.appendChild(archive);
+   }
+
+   const del=document.createElement("button");
+   del.className="permanent-delete-btn";
+   del.textContent="Permanent Delete";
+
+   del.addEventListener("click",async()=>{
+    let warning=
+     "This permanently deletes only this Firestore record. Related records and historical results will not be deleted automatically.";
+
+    if(type==="students"){
+     warning="This permanently deletes the student record only. Previously generated results and historical result documents will remain in Firestore.";
+    }
+
+    if(type==="teachers"){
+     warning="This permanently deletes the teacher user document only. Any Form Master assignment referencing this teacher may remain and should be removed or reassigned separately.";
+    }
+
+    if(type==="classes"||type==="subjects"){
+     warning="This permanently deletes only this class/subject record. Student records, teacher assignments, and historical results will not be changed.";
+    }
+
+    if(!confirm(
+     `PERMANENTLY DELETE: ${label}?\n\n${warning}\n\nThis action cannot be undone.`
+    ))return;
+
+    try{
+     await deleteDoc(doc(db,col,d.id));
+     showSaved(status,`${label} permanently deleted.`);
+     await loadSettingsRecords();
+     await loadDropdownsAndLists();
+    }catch(err){
+     showErr(status,err.message);
+    }
+   });
+
+   actions.appendChild(del);
+   li.append(info,actions);
+   list.appendChild(li);
+  });
+
+  status.textContent=count?`${count} matching record(s).`:"";
+
+  if(!count){
+   const li=document.createElement("li");
+   li.textContent="No matching records found.";
+   list.appendChild(li);
+  }
+
+ }catch(err){
+  status.textContent="";
+  showErr(status,"Could not load settings records: "+err.message);
+ }
+}
+
+$("settingsCategory").addEventListener("change",loadSettingsRecords);
+$("settingsSearch").addEventListener("input",loadSettingsRecords);
+$("settingsRefreshBtn").addEventListener("click",loadSettingsRecords);
+
+/* CREATE TEACHER */
+$("teacherForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ const name=$("teacherName").value.trim();
+ const username=$("teacherUsername").value.trim();
+ const password=$("teacherPassword").value.trim();
+ const btn=$("saveTeacherBtn");
+
+ const rows=Array.from(
+  document.querySelectorAll("#teacherAssignments .assignment-row")
+ );
+
+ const assignments=rows.map(row=>({
+  className:row.querySelector(".assignment-class").value,
+  subject:row.querySelector(".assignment-subject").value
+ }));
+
+ if(!name||!username||!password||!assignments.length||assignments.some(a=>!a.className||!a.subject)){
+  showErr($("teacherStatus"),"Complete teacher details and every class/subject assignment.");
+  return;
+ }
+
+ const keys=assignments.map(a=>a.className+"__"+a.subject);
+
+ if(new Set(keys).size!==keys.length){
+  showErr($("teacherStatus"),"Remove duplicate class and subject assignments.");
+  return;
+ }
+
+ btn.disabled=true;
+ showSaving($("teacherStatus"),"Creating teacher account...");
+
+ try{
+  await addDoc(collection(db,"users"),{
+   name,
+   username,
+   password,
+   role:"teacher",
+   assignedSubjects:assignments
+  });
+
+  $("teacherName").value="";
+  $("teacherUsername").value="";
+  $("teacherPassword").value="";
+  $("teacherAssignments").innerHTML="";
+  addTeacherAssignmentRow();
+
+  showSaved($("teacherStatus"),`Teacher "${name}" created.`);
+  await loadDropdownsAndLists();
+
+ }catch(err){
+  showErr($("teacherStatus"),"Error creating teacher: "+err.message);
+ }finally{
+  btn.disabled=false;
+ }
+});
+</script></body>
+</html>
