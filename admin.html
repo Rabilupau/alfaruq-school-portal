@@ -64,20 +64,18 @@ small{display:block;color:#475569;margin-top:5px}
 }
 </style></head><body><div class="topbar">
  <div class="brand">
-  <img src="images/school-logo.jpg" alt="AL-FARUQ School Logo" onerror="this.style.display='none'">
+  <img src="./school-logo.jpg" alt="AL-FARUQ School Logo" onerror="this.style.display='none'">
   <div>
    <div class="brand-title">AL-FARUQ INTEGRATED SCHOOL GOMBE</div>
    <div class="brand-motto">Knowledge, Discipline &amp; Empowerment · Admin: <span id="adminName"></span></div>
   </div>
- </div>
- <div class="topbar-actions">
+ </div> <div class="topbar-actions">
   <button type="button" class="nav-indigo-btn" onclick="location.href='records.html'">Student Records</button>
   <button type="button" class="nav-green-btn" onclick="location.href='result.html'">Result Sheet</button>
   <button type="button" class="settings-link" id="openSettingsBtn">Settings</button>
   <button type="button" class="logout-btn" id="logoutBtn">Logout</button>
  </div>
-</div><div class="container">
-<div id="globalError" class="error-text"></div><div class="card">
+</div><div class="container"><div id="globalError" class="error-text"></div><div class="card">
 <h3>Add Class</h3>
 <form id="classForm">
 <label for="className">Class Name</label>
@@ -98,15 +96,17 @@ small{display:block;color:#475569;margin-top:5px}
 <ul id="subjectList"></ul>
 </div><div class="card">
 <h3>Add Student</h3>
-<form id="studentForm">
-<label for="studentName">Student Full Name</label>
-<input id="studentName" placeholder="e.g. Musa Ibrahim" required><label for="admissionNo">Admission Number</label>
+<form id="studentForm"><label for="studentName">Student Full Name</label>
+<input id="studentName" placeholder="e.g. Musa Ibrahim" required>
+
+<label for="admissionNo">Admission Number</label>
 <input id="admissionNo" placeholder="e.g. ADM/001" required>
 
 <label for="studentClass">Class</label>
-<select id="studentClass" required><option value="">Loading classes...</option></select>
+<select id="studentClass" required>
 
-<h3 style="margin:22px 0 5px">Parent / Guardian Details</h3>
+<option value="">Loading classes...</option>
+</select><h3 style="margin:22px 0 5px">Parent / Guardian Details</h3>
 <p class="section-note">The Parent Phone Number will be used with the Admission Number when checking results.</p><label for="parentFullName">Parent Full Name</label>
 <input id="parentFullName" placeholder="e.g. Ibrahim Musa" required>
 
@@ -125,12 +125,12 @@ small{display:block;color:#475569;margin-top:5px}
 
 <label for="parentAddress">Parent Address (Optional)</label>
 
-<textarea id="parentAddress" placeholder="Enter parent's residential address"></textarea><p class="section-note">Fees are now recorded separately for each Academic Session and Term in the School Fees Payment section below.</p><button id="saveStudentBtn">Save Student</button>
+<textarea id="parentAddress" placeholder="Enter parent's residential address"></textarea><p class="section-note">Fees are recorded separately for each Academic Session and Term in the School Fees Payment section below.</p><button id="saveStudentBtn">Save Student</button>
 
 <div id="studentStatus"></div>
 </form>
 <ul id="studentList"></ul>
-</div><!-- TERM-BASED SCHOOL FEES --><div class="card">
+</div><div class="card">
 <h3>School Fees Payment</h3><label for="feesSession">Academic Session</label>
 <select id="feesSession">
 
@@ -149,26 +149,30 @@ small{display:block;color:#475569;margin-top:5px}
 <option value="Second Term">Second Term</option>
 <option value="Third Term">Third Term</option>
 </select><label for="feesFilterClass">Select Class</label>
-<select id="feesFilterClass"><option value="">Select Class</option></select>
+<select id="feesFilterClass">
 
-<p class="section-note">Select a Session, Term and Class. Each student's payment status is saved separately for the selected Term.</p>
+<option value="">Select Class</option>
+</select><p class="section-note">Select a Session, Term and Class. Each student's payment status is saved separately for the selected Term.</p>
 <div id="feesStatusMsg"></div>
 <ul id="feesStudentList"></ul>
 </div><div class="card">
-<h3>Promote Students to Another Class / Graduated</h3>
-<label for="fromClassSelect">Current Class (From)</label>
-<select id="fromClassSelect"><option value="">Select Current Class</option></select>
-<div id="promoteStudentsBox" style="margin-top:12px"></div><label for="toClassSelect">New Class (Promote To)</label>
-<select id="toClassSelect"><option value="">Select New Class</option></select>
+<h3>Promote Students to Another Class / Graduated</h3><label for="fromClassSelect">Current Class (From)</label>
+<select id="fromClassSelect">
 
-<button type="button" class="promote-btn" id="promoteBtn">Promote Selected Students</button>
+<option value="">Select Current Class</option>
+</select><div id="promoteStudentsBox" style="margin-top:12px"></div><label for="toClassSelect">New Class (Promote To)</label>
+<select id="toClassSelect">
+
+<option value="">Select New Class</option>
+</select><button type="button" class="promote-btn" id="promoteBtn">Promote Selected Students</button>
 
 <div id="promoteStatus"></div>
 </div><div class="card">
 <h3>Create Teacher Account</h3>
-<form id="teacherForm">
-<label for="teacherName">Teacher Name</label>
-<input id="teacherName" placeholder="e.g. Malam Usman" required><label for="teacherUsername">Username</label>
+<form id="teacherForm"><label for="teacherName">Teacher Name</label>
+<input id="teacherName" placeholder="e.g. Malam Usman" required>
+
+<label for="teacherUsername">Username</label>
 <input id="teacherUsername" placeholder="e.g. usman_math" required>
 
 <label for="teacherPassword">Password</label>
@@ -182,8 +186,7 @@ small{display:block;color:#475569;margin-top:5px}
 <div id="teacherStatus"></div>
 </form><ul id="teacherList"></ul><div class="edit-panel" id="editTeacherPanel" hidden>
 <h3>Edit Teacher</h3>
-<form id="editTeacherForm">
-<input type="hidden" id="editTeacherId"><label for="editTeacherName">Teacher Name</label>
+<form id="editTeacherForm"><input type="hidden" id="editTeacherId"><label for="editTeacherName">Teacher Name</label>
 <input id="editTeacherName" required>
 
 <label for="editTeacherUsername">Username</label>
@@ -202,19 +205,20 @@ small{display:block;color:#475569;margin-top:5px}
 </form>
 </div>
 </div><div class="card">
-<h3>Assign Form Master</h3>
-<label for="formMasterClass">Select Class</label>
-<select id="formMasterClass"><option value="">Select Class</option></select><label for="formMasterTeacher">Select Teacher</label>
-<select id="formMasterTeacher"><option value="">Select Teacher</option></select>
+<h3>Assign Form Master</h3><label for="formMasterClass">Select Class</label>
+<select id="formMasterClass">
 
-<button type="button" id="saveFormMasterBtn">Assign Form Master</button>
+<option value="">Select Class</option>
+</select><label for="formMasterTeacher">Select Teacher</label>
+<select id="formMasterTeacher">
 
-<div id="formMasterStatus"></div>
-<p><small>The Form Master checks that all marks have been submitted before generating the class result.</small></p>
+<option value="">Select Teacher</option>
+</select><button type="button" id="saveFormMasterBtn">Assign Form Master</button>
+
+<div id="formMasterStatus"></div><p><small>The Form Master checks that all marks have been submitted before generating the class result.</small></p>
 <ul id="formMasterList"></ul>
 </div><div class="card" id="settingsSection" hidden>
-<button type="button" class="refresh-btn" id="backDashboardBtn">← Back to Dashboard</button>
-<h3>Settings — Records Management</h3>
+<button type="button" class="refresh-btn" id="backDashboardBtn">← Back to Dashboard</button><h3>Settings — Records Management</h3>
 <p class="section-note">Search for a record here to archive, restore, or permanently delete it. Ordinary lists no longer show Delete buttons.</p><div class="settings-warning">
 <strong>Important:</strong> Permanent deletion cannot be undone. Deleting a student, teacher, class, subject, or Form Master assignment here does not automatically delete historical result documents or related records.
 </div><label for="settingsCategory">Select Record Type</label>
@@ -231,10 +235,12 @@ small{display:block;color:#475569;margin-top:5px}
 <button type="button" class="refresh-btn" id="settingsRefreshBtn">Refresh Records</button>
 
 <div id="settingsStatus" aria-live="polite"></div>
-<ul id="settingsResults" class="settings-results"><li>Select a record type to begin.</li></ul>
-</div>
-</div><script type="module">
+<ul id="settingsResults" class="settings-results">
+<li>Select a record type to begin.</li>
+</ul>
+</div></div><script type="module">
 import {db} from "./firebase-config.js";
+
 import {
  collection,addDoc,getDocs,updateDoc,deleteDoc,doc,query,where,
  arrayUnion,setDoc,runTransaction
@@ -243,12 +249,14 @@ import {
 const $=id=>document.getElementById(id);
 
 const userRaw=sessionStorage.getItem("currentUser");
+
 if(!userRaw){
  location.href="index.html";
  throw new Error("Admin session missing");
 }
 
 let currentUser;
+
 try{
  currentUser=JSON.parse(userRaw);
 }catch(e){
@@ -257,13 +265,14 @@ try{
  throw e;
 }
 
-if(currentUser.role!=="admin"){
+if(!currentUser || currentUser.role!=="admin"){
  sessionStorage.removeItem("currentUser");
  location.href="index.html";
  throw new Error("Admin access only");
 }
 
 $("adminName").textContent=currentUser.name||"Admin";
+
 $("logoutBtn").addEventListener("click",()=>{
  sessionStorage.removeItem("currentUser");
  location.href="index.html";
@@ -275,6 +284,7 @@ $("openSettingsBtn").addEventListener("click",()=>{
  document.querySelectorAll(".container > .card").forEach(card=>{
   if(card.id!=="settingsSection")card.hidden=true;
  });
+
  $("settingsSection").hidden=false;
  loadSettingsRecords();
  window.scrollTo({top:0,behavior:"smooth"});
@@ -282,9 +292,11 @@ $("openSettingsBtn").addEventListener("click",()=>{
 
 $("backDashboardBtn").addEventListener("click",()=>{
  $("settingsSection").hidden=true;
+
  document.querySelectorAll(".container > .card").forEach(card=>{
   if(card.id!=="settingsSection")card.hidden=false;
  });
+
  window.scrollTo({top:0,behavior:"smooth"});
 });
 
@@ -293,16 +305,31 @@ let availableSubjects=[];
 let teacherCache=[];
 
 function showSaving(el,msg="Saving..."){
- el.innerHTML=`<span class="saving-text">${msg}</span>`;
+ el.innerHTML="";
+ const span=document.createElement("span");
+ span.className="saving-text";
+ span.textContent=msg;
+ el.appendChild(span);
 }
+
 function showSaved(el,msg){
- el.innerHTML=`<div class="saved-badge">✓ ${msg}</div>`;
+ el.innerHTML="";
+ const div=document.createElement("div");
+ div.className="saved-badge";
+ div.textContent="✓ "+msg;
+ el.appendChild(div);
 }
+
 function showErr(el,msg){
- el.innerHTML=`<div class="error-text">✗ ${msg}</div>`;
+ el.innerHTML="";
+ const div=document.createElement("div");
+ div.className="error-text";
+ div.textContent="✗ "+msg;
+ el.appendChild(div);
 }
 
 /* TEACHER ASSIGNMENT ROWS */
+
 function addTeacherAssignmentRow(classValue="",subjectValue=""){
  const box=$("teacherAssignments");
  const row=document.createElement("div");
@@ -310,12 +337,16 @@ function addTeacherAssignmentRow(classValue="",subjectValue=""){
 
  const c=document.createElement("select");
  const s=document.createElement("select");
+
  c.className="assignment-class";
  s.className="assignment-subject";
- c.required=s.required=true;
+
+ c.required=true;
+ s.required=true;
 
  function fill(sel,items,label,value){
   sel.innerHTML="";
+
   const first=document.createElement("option");
   first.value="";
   first.textContent=label;
@@ -327,6 +358,7 @@ function addTeacherAssignmentRow(classValue="",subjectValue=""){
    o.textContent=v;
    sel.appendChild(o);
   });
+
   sel.value=value;
  }
 
@@ -338,24 +370,33 @@ function addTeacherAssignmentRow(classValue="",subjectValue=""){
  remove.textContent="Remove";
 
  remove.addEventListener("click",()=>{
-  if(box.children.length>1)row.remove();
-  else{c.value="";s.value="";}
+  if(box.children.length>1){
+   row.remove();
+  }else{
+   c.value="";
+   s.value="";
+  }
  });
 
  row.append(c,s,remove);
  box.appendChild(row);
 }
 
-$("addAssignmentBtn").addEventListener("click",()=>addTeacherAssignmentRow());
+$("addAssignmentBtn").addEventListener("click",()=>{
+ addTeacherAssignmentRow();
+});
 
 function refreshAssignmentOptions(){
  document.querySelectorAll("#teacherAssignments .assignment-row").forEach(row=>{
   const c=row.querySelector(".assignment-class");
   const s=row.querySelector(".assignment-subject");
-  const cv=c.value,sv=s.value;
+
+  const cv=c.value;
+  const sv=s.value;
 
   const fill=(el,arr,label,val)=>{
    el.innerHTML="";
+
    const o=document.createElement("option");
    o.value="";
    o.textContent=label;
@@ -367,6 +408,7 @@ function refreshAssignmentOptions(){
     x.textContent=v;
     el.appendChild(x);
    });
+
    el.value=val;
   };
 
@@ -376,24 +418,30 @@ function refreshAssignmentOptions(){
 }
 
 /* LOAD CLASSES, SUBJECTS, STUDENTS, FEES AND TEACHERS */
+
 async function loadDropdownsAndLists(){
  globalError.textContent="";
 
  try{
+
   const classSnap=await getDocs(collection(db,"classes"));
+
   availableClasses=[];
   $("classList").innerHTML="";
 
   classSnap.forEach(d=>{
    const x=d.data();
-   if(!x.className)return;
+
+   if(!x.className || x.archived===true)return;
 
    availableClasses.push(x.className);
 
    const li=document.createElement("li");
    const span=document.createElement("span");
+
    span.textContent=x.className;
-   li.append(span);
+
+   li.appendChild(span);
    $("classList").appendChild(li);
   });
 
@@ -404,35 +452,31 @@ async function loadDropdownsAndLists(){
   function fillSelect(id,items,first,all=false,graduated=false){
    const el=$(id);
    const old=el.value;
+
    el.innerHTML="";
 
-   if(all){
-    const o=document.createElement("option");
-    o.value="ALL";
-    o.textContent="All Classes";
-    el.appendChild(o);
-   }else{
-    const o=document.createElement("option");
-    o.value="";
-    o.textContent=first;
-    el.appendChild(o);
-   }
+   const o=document.createElement("option");
+   o.value=all?"ALL":"";
+   o.textContent=all?"All Classes":first;
+   el.appendChild(o);
 
    items.forEach(v=>{
-    const o=document.createElement("option");
-    o.value=v;
-    o.textContent=v;
-    el.appendChild(o);
+    const option=document.createElement("option");
+    option.value=v;
+    option.textContent=v;
+    el.appendChild(option);
    });
 
    if(graduated){
-    const o=document.createElement("option");
-    o.value="Graduated";
-    o.textContent="Graduated (Completed School)";
-    el.appendChild(o);
+    const option=document.createElement("option");
+    option.value="Graduated";
+    option.textContent="Graduated (Completed School)";
+    el.appendChild(option);
    }
 
-   if(old)el.value=old;
+   if(Array.from(el.options).some(option=>option.value===old)){
+    el.value=old;
+   }
   }
 
   fillSelect("studentClass",availableClasses,"Select Class");
@@ -441,22 +485,24 @@ async function loadDropdownsAndLists(){
   fillSelect("feesFilterClass",availableClasses,"Select Class");
   fillSelect("formMasterClass",availableClasses,"Select Class");
 
-  refreshAssignmentOptions();
-
   const subjectSnap=await getDocs(collection(db,"subjects"));
+
   availableSubjects=[];
   $("subjectList").innerHTML="";
 
   subjectSnap.forEach(d=>{
    const x=d.data();
-   if(!x.subjectName)return;
+
+   if(!x.subjectName || x.archived===true)return;
 
    availableSubjects.push(x.subjectName);
 
    const li=document.createElement("li");
    const span=document.createElement("span");
+
    span.textContent=x.subjectName;
-   li.append(span);
+
+   li.appendChild(span);
    $("subjectList").appendChild(li);
   });
 
@@ -466,14 +512,22 @@ async function loadDropdownsAndLists(){
 
   refreshAssignmentOptions();
 
-  /* STUDENT LIST AND TERM FEES */
+  /* Ensure the teacher form always has one assignment row */
+  if(!$("teacherAssignments").children.length){
+   addTeacherAssignmentRow();
+  }
+
+  /* STUDENTS AND TERM FEES */
+
   const studentSnap=await getDocs(collection(db,"students"));
+
   $("studentList").innerHTML="";
   $("feesStudentList").innerHTML="";
 
   const filter=$("feesFilterClass").value;
   const selectedSession=$("feesSession").value;
   const selectedTerm=$("feesTerm").value;
+
   let shown=0;
 
   if(studentSnap.empty){
@@ -483,6 +537,7 @@ async function loadDropdownsAndLists(){
 
   studentSnap.forEach(d=>{
    const x=d.data();
+
    if(x.archived===true)return;
 
    const li=document.createElement("li");
@@ -491,20 +546,23 @@ async function loadDropdownsAndLists(){
    span.textContent=
     `${x.fullName||"Unnamed"} (${x.admissionNo||"No admission number"}) - ${x.className||"No class"}`;
 
-   li.append(span);
+   li.appendChild(span);
    $("studentList").appendChild(li);
 
    if(filter && x.className===filter && selectedSession && selectedTerm){
+
     shown++;
 
     const sessionFees=(x.feesBySession||{})[selectedSession]||{};
     const payment=sessionFees[selectedTerm]||{};
+
     const currentStatus=payment.status||"Unpaid";
     const balance=Number(payment.outstandingBalance||0);
 
     const fli=document.createElement("li");
     const info=document.createElement("span");
     const actions=document.createElement("div");
+
     actions.className="row-actions";
 
     const statusSelect=document.createElement("select");
@@ -609,6 +667,7 @@ async function loadDropdownsAndLists(){
   }
 
   /* TEACHERS */
+
   const teachers=await getDocs(
    query(collection(db,"users"),where("role","==","teacher"))
   );
@@ -623,6 +682,7 @@ async function loadDropdownsAndLists(){
 
   teachers.forEach(d=>{
    const t=d.data();
+
    if(t.archived===true)return;
 
    teacherCache.push({id:d.id,...t});
@@ -643,9 +703,12 @@ async function loadDropdownsAndLists(){
    actions.className="row-actions";
    edit.className="edit-btn";
    edit.textContent="Edit";
-   edit.addEventListener("click",()=>openTeacherEditor(d.id,t));
 
-   actions.append(edit);
+   edit.addEventListener("click",()=>{
+    openTeacherEditor(d.id,t);
+   });
+
+   actions.appendChild(edit);
    li.append(span,actions);
    $("teacherList").appendChild(li);
 
@@ -667,24 +730,38 @@ $("feesFilterClass").addEventListener("change",loadDropdownsAndLists);
 $("feesSession").addEventListener("change",loadDropdownsAndLists);
 $("feesTerm").addEventListener("change",loadDropdownsAndLists);
 
-loadDropdownsAndLists();
-
 /* ADD CLASS */
+
 $("classForm").addEventListener("submit",async e=>{
  e.preventDefault();
 
  const name=$("className").value.trim();
  const btn=$("saveClassBtn");
+
  if(!name)return;
 
  btn.disabled=true;
  showSaving($("classStatus"),"Saving class...");
 
  try{
+  const snap=await getDocs(collection(db,"classes"));
+
+  const duplicate=snap.docs.some(d=>
+   String(d.data().className||"").trim().toLowerCase()===name.toLowerCase()
+   && d.data().archived!==true
+  );
+
+  if(duplicate){
+   showErr($("classStatus"),"This class already exists.");
+   return;
+  }
+
   await addDoc(collection(db,"classes"),{className:name});
+
   $("className").value="";
   showSaved($("classStatus"),`"${name}" added.`);
   await loadDropdownsAndLists();
+
  }catch(err){
   showErr($("classStatus"),err.message);
  }finally{
@@ -693,21 +770,37 @@ $("classForm").addEventListener("submit",async e=>{
 });
 
 /* ADD SUBJECT */
+
 $("subjectForm").addEventListener("submit",async e=>{
  e.preventDefault();
 
  const name=$("subjectName").value.trim();
  const btn=$("saveSubjectBtn");
+
  if(!name)return;
 
  btn.disabled=true;
  showSaving($("subjectStatus"),"Saving subject...");
 
  try{
+  const snap=await getDocs(collection(db,"subjects"));
+
+  const duplicate=snap.docs.some(d=>
+   String(d.data().subjectName||"").trim().toLowerCase()===name.toLowerCase()
+   && d.data().archived!==true
+  );
+
+  if(duplicate){
+   showErr($("subjectStatus"),"This subject already exists.");
+   return;
+  }
+
   await addDoc(collection(db,"subjects"),{subjectName:name});
+
   $("subjectName").value="";
   showSaved($("subjectStatus"),`"${name}" added.`);
   await loadDropdownsAndLists();
+
  }catch(err){
   showErr($("subjectStatus"),err.message);
  }finally{
@@ -715,7 +808,8 @@ $("subjectForm").addEventListener("submit",async e=>{
  }
 });
 
-/* ADD STUDENT: DUPLICATE ADMISSION NUMBERS BLOCKED */
+/* ADD STUDENT — DUPLICATE ADMISSION NUMBERS BLOCKED */
+
 $("studentForm").addEventListener("submit",async e=>{
  e.preventDefault();
 
@@ -795,7 +889,11 @@ $("studentForm").addEventListener("submit",async e=>{
 
   await runTransaction(db,async transaction=>{
    const existing=await transaction.get(studentRef);
-   if(existing.exists())throw new Error("DUPLICATE_ADMISSION_NUMBER");
+
+   if(existing.exists()){
+    throw new Error("DUPLICATE_ADMISSION_NUMBER");
+   }
+
    transaction.set(studentRef,studentData);
   });
 
@@ -820,9 +918,11 @@ $("studentForm").addEventListener("submit",async e=>{
 });
 
 /* STUDENT PROMOTION */
+
 $("fromClassSelect").addEventListener("change",async e=>{
  const from=e.target.value;
  const box=$("promoteStudentsBox");
+
  $("promoteStatus").innerHTML="";
 
  if(!from){
@@ -837,7 +937,9 @@ $("fromClassSelect").addEventListener("change",async e=>{
    query(collection(db,"students"),where("className","==",from))
   );
 
-  if(snap.empty){
+  const activeStudents=snap.docs.filter(d=>d.data().archived!==true);
+
+  if(!activeStudents.length){
    box.textContent="No students in this class.";
    return;
   }
@@ -852,15 +954,15 @@ $("fromClassSelect").addEventListener("change",async e=>{
   all.type="checkbox";
   all.id="selectAllPromote";
   all.checked=true;
+
   allLabel.htmlFor=all.id;
   allLabel.textContent="Select / Unselect All";
 
   allRow.append(all,allLabel);
   box.appendChild(allRow);
 
-  snap.forEach(d=>{
+  activeStudents.forEach(d=>{
    const x=d.data();
-   if(x.archived===true)return;
 
    const row=document.createElement("div");
    const cb=document.createElement("input");
@@ -873,6 +975,7 @@ $("fromClassSelect").addEventListener("change",async e=>{
    cb.checked=true;
 
    label.textContent=`${x.fullName} (${x.admissionNo})`;
+
    row.append(cb,label);
    box.appendChild(row);
   });
@@ -913,7 +1016,9 @@ $("promoteBtn").addEventListener("click",async()=>{
   return;
  }
 
- if(!confirm(`Promote ${selected.length} student(s) from ${from} to ${to}?`))return;
+ if(!confirm(`Promote ${selected.length} student(s) from ${from} to ${to}?`)){
+  return;
+ }
 
  btn.disabled=true;
  showSaving(status,"Promoting students...");
@@ -927,6 +1032,7 @@ $("promoteBtn").addEventListener("click",async()=>{
   }
 
   showSaved(status,`${selected.length} student(s) moved from ${from} to ${to}.`);
+
   await loadDropdownsAndLists();
   $("promoteStudentsBox").innerHTML="";
 
@@ -938,9 +1044,11 @@ $("promoteBtn").addEventListener("click",async()=>{
 });
 
 /* EDIT TEACHER ASSIGNMENTS */
+
 function addEditAssignmentRow(classValue="",subjectValue=""){
  const box=$("editTeacherAssignments");
  const row=document.createElement("div");
+
  row.className="assignment-row";
 
  const c=document.createElement("select");
@@ -948,10 +1056,13 @@ function addEditAssignmentRow(classValue="",subjectValue=""){
 
  c.className="edit-assignment-class";
  sub.className="edit-assignment-subject";
- c.required=sub.required=true;
+
+ c.required=true;
+ sub.required=true;
 
  const fill=(el,items,label,value)=>{
   el.innerHTML="";
+
   const first=document.createElement("option");
   first.value="";
   first.textContent=label;
@@ -975,8 +1086,12 @@ function addEditAssignmentRow(classValue="",subjectValue=""){
  remove.textContent="Remove";
 
  remove.addEventListener("click",()=>{
-  if(box.children.length>1)row.remove();
-  else{c.value="";sub.value="";}
+  if(box.children.length>1){
+   row.remove();
+  }else{
+   c.value="";
+   sub.value="";
+  }
  });
 
  row.append(c,sub,remove);
@@ -985,10 +1100,12 @@ function addEditAssignmentRow(classValue="",subjectValue=""){
 
 function openTeacherEditor(id,t){
  $("editTeacherPanel").hidden=false;
+
  $("editTeacherId").value=id;
  $("editTeacherName").value=t.name||"";
  $("editTeacherUsername").value=t.username||"";
  $("editTeacherPassword").value="";
+
  $("editTeacherAssignments").innerHTML="";
 
  const assignments=Array.isArray(t.assignedSubjects)?t.assignedSubjects:[];
@@ -1002,10 +1119,16 @@ function openTeacherEditor(id,t){
  }
 
  $("editTeacherStatus").innerHTML="";
- $("editTeacherPanel").scrollIntoView({behavior:"smooth",block:"start"});
+
+ $("editTeacherPanel").scrollIntoView({
+  behavior:"smooth",
+  block:"start"
+ });
 }
 
-$("addEditAssignmentBtn").addEventListener("click",()=>addEditAssignmentRow());
+$("addEditAssignmentBtn").addEventListener("click",()=>{
+ addEditAssignmentRow();
+});
 
 $("cancelEditTeacherBtn").addEventListener("click",()=>{
  $("editTeacherPanel").hidden=true;
@@ -1038,18 +1161,30 @@ $("editTeacherForm").addEventListener("submit",async e=>{
   return;
  }
 
- const update={name,username,assignedSubjects:assignments};
- if(password)update.password=password;
+ const update={
+  name,
+  username,
+  assignedSubjects:assignments
+ };
+
+ if(password){
+  update.password=password;
+ }
 
  const btn=$("updateTeacherBtn");
+
  btn.disabled=true;
  showSaving($("editTeacherStatus"),"Updating teacher...");
 
  try{
   await updateDoc(doc(db,"users",id),update);
+
   showSaved($("editTeacherStatus"),"Teacher details updated successfully.");
+
   $("editTeacherPanel").hidden=true;
+
   await loadDropdownsAndLists();
+
  }catch(err){
   showErr($("editTeacherStatus"),err.message);
  }finally{
@@ -1058,8 +1193,10 @@ $("editTeacherForm").addEventListener("submit",async e=>{
 });
 
 /* FORM MASTER */
+
 async function loadFormMasterAssignments(){
  const list=$("formMasterList");
+
  list.innerHTML="";
 
  try{
@@ -1072,25 +1209,30 @@ async function loadFormMasterAssignments(){
 
   snap.forEach(d=>{
    const x=d.data();
+
    const li=document.createElement("li");
    const label=document.createElement("span");
 
    label.textContent=
     `${x.className||d.id}: ${x.teacherName||x.name||"Teacher"}`;
 
-   li.append(label);
+   li.appendChild(label);
    list.appendChild(li);
   });
 
  }catch(err){
   console.error("Form Master load:",err);
-  list.innerHTML="<li>Could not load Form Master assignments: "+err.message+"</li>";
+
+  const li=document.createElement("li");
+  li.textContent="Could not load Form Master assignments: "+err.message;
+  list.appendChild(li);
  }
 }
 
 $("saveFormMasterBtn").addEventListener("click",async()=>{
  const className=$("formMasterClass").value;
  const teacherId=$("formMasterTeacher").value;
+
  const teacher=teacherCache.find(t=>t.id===teacherId);
  const btn=$("saveFormMasterBtn");
 
@@ -1132,6 +1274,7 @@ $("saveFormMasterBtn").addEventListener("click",async()=>{
 });
 
 /* SETTINGS: ARCHIVE, RESTORE AND PERMANENT DELETE */
+
 const settingsCollections={
  students:"students",
  teachers:"users",
@@ -1141,11 +1284,13 @@ const settingsCollections={
 };
 
 function settingsLabel(type,x,id){
- if(type==="students")
+ if(type==="students"){
   return `${x.fullName||"Unnamed student"} — ${x.admissionNo||"No admission number"} — ${x.className||"No class"}`;
+ }
 
- if(type==="teachers")
+ if(type==="teachers"){
   return `${x.name||"Teacher"} — ${x.username||"No username"}`;
+ }
 
  if(type==="classes")return x.className||id;
  if(type==="subjects")return x.subjectName||id;
@@ -1164,6 +1309,7 @@ function settingsSearchText(type,x,id){
 async function loadSettingsRecords(){
  const type=$("settingsCategory").value;
  const term=$("settingsSearch").value.trim().toLowerCase();
+
  const list=$("settingsResults");
  const status=$("settingsStatus");
 
@@ -1175,7 +1321,9 @@ async function loadSettingsRecords(){
   let snap;
 
   if(type==="teachers"){
-   snap=await getDocs(query(collection(db,col),where("role","==","teacher")));
+   snap=await getDocs(
+    query(collection(db,col),where("role","==","teacher"))
+   );
   }else{
    snap=await getDocs(collection(db,col));
   }
@@ -1187,7 +1335,9 @@ async function loadSettingsRecords(){
    const label=settingsLabel(type,x,d.id);
    const archived=x.archived===true;
 
-   if(term&&!settingsSearchText(type,x,d.id).includes(term))return;
+   if(term&&!settingsSearchText(type,x,d.id).includes(term)){
+    return;
+   }
 
    count++;
 
@@ -1200,6 +1350,7 @@ async function loadSettingsRecords(){
 
    if(type==="teachers"){
     const edit=document.createElement("button");
+
     edit.className="edit-btn";
     edit.textContent="Edit Teacher";
 
@@ -1251,6 +1402,7 @@ async function loadSettingsRecords(){
     });
 
     teacherSelect.value=x.teacherId||"";
+
     saveChange.textContent="Save Change";
     saveChange.className="edit-btn";
 
@@ -1267,7 +1419,9 @@ async function loadSettingsRecords(){
       .replace(/[\\/#?]/g,"_")
       .replace(/\s+/g,"_");
 
-     if(!confirm(`Change Form Master assignment to ${newTeacher.name||newTeacher.username} for ${newClass}?`))return;
+     if(!confirm(`Change Form Master assignment to ${newTeacher.name||newTeacher.username} for ${newClass}?`)){
+      return;
+     }
 
      try{
       await setDoc(doc(db,"classFormMasters",newId),{
@@ -1285,6 +1439,7 @@ async function loadSettingsRecords(){
       }
 
       showSaved(status,"Form Master assignment updated.");
+
       await loadSettingsRecords();
       await loadFormMasterAssignments();
 
@@ -1298,6 +1453,7 @@ async function loadSettingsRecords(){
 
    if(type==="students"||type==="teachers"){
     const archive=document.createElement("button");
+
     archive.className=archived?"restore-btn":"archive-btn";
     archive.textContent=archived?"Restore":"Archive";
 
@@ -1310,7 +1466,9 @@ async function loadSettingsRecords(){
        ?"Historical result records will remain unchanged."
        :"Existing teacher assignments will remain unchanged."
       }`
-     ))return;
+     )){
+      return;
+     }
 
      try{
       await updateDoc(doc(db,col,d.id),archived
@@ -1329,6 +1487,7 @@ async function loadSettingsRecords(){
       );
 
       showSaved(status,`${label} ${archived?"restored":"archived"}.`);
+
       await loadSettingsRecords();
       await loadDropdownsAndLists();
 
@@ -1341,6 +1500,7 @@ async function loadSettingsRecords(){
    }
 
    const del=document.createElement("button");
+
    del.className="permanent-delete-btn";
    del.textContent="Permanent Delete";
 
@@ -1362,19 +1522,25 @@ async function loadSettingsRecords(){
 
     if(!confirm(
      `PERMANENTLY DELETE: ${label}?\n\n${warning}\n\nThis action cannot be undone.`
-    ))return;
+    )){
+     return;
+    }
 
     try{
      await deleteDoc(doc(db,col,d.id));
+
      showSaved(status,`${label} permanently deleted.`);
+
      await loadSettingsRecords();
      await loadDropdownsAndLists();
+
     }catch(err){
      showErr(status,err.message);
     }
    });
 
    actions.appendChild(del);
+
    li.append(info,actions);
    list.appendChild(li);
   });
@@ -1398,12 +1564,14 @@ $("settingsSearch").addEventListener("input",loadSettingsRecords);
 $("settingsRefreshBtn").addEventListener("click",loadSettingsRecords);
 
 /* CREATE TEACHER */
+
 $("teacherForm").addEventListener("submit",async e=>{
  e.preventDefault();
 
  const name=$("teacherName").value.trim();
  const username=$("teacherUsername").value.trim();
  const password=$("teacherPassword").value.trim();
+
  const btn=$("saveTeacherBtn");
 
  const rows=Array.from(
@@ -1431,6 +1599,19 @@ $("teacherForm").addEventListener("submit",async e=>{
  showSaving($("teacherStatus"),"Creating teacher account...");
 
  try{
+  const existingTeachers=await getDocs(
+   query(collection(db,"users"),where("role","==","teacher"))
+  );
+
+  const usernameExists=existingTeachers.docs.some(d=>
+   String(d.data().username||"").trim().toLowerCase()===username.toLowerCase()
+  );
+
+  if(usernameExists){
+   showErr($("teacherStatus"),"This username is already in use. Choose another username.");
+   return;
+  }
+
   await addDoc(collection(db,"users"),{
    name,
    username,
@@ -1442,10 +1623,12 @@ $("teacherForm").addEventListener("submit",async e=>{
   $("teacherName").value="";
   $("teacherUsername").value="";
   $("teacherPassword").value="";
+
   $("teacherAssignments").innerHTML="";
   addTeacherAssignmentRow();
 
   showSaved($("teacherStatus"),`Teacher "${name}" created.`);
+
   await loadDropdownsAndLists();
 
  }catch(err){
@@ -1454,5 +1637,10 @@ $("teacherForm").addEventListener("submit",async e=>{
   btn.disabled=false;
  }
 });
+
+/* START DASHBOARD */
+
+loadDropdownsAndLists();
+
 </script></body>
 </html>
